@@ -1,12 +1,14 @@
-/** 다크 테마 입력 필드 */
+/** 다크 테마 입력 필드. en: 라벨 옆에 작게 병기하는 영어(외국인 안내용). */
 export function Field({
   label,
+  en,
   ...props
-}: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+}: { label: string; en?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-medium text-foreground/90">
+      <span className="mb-2 flex items-baseline gap-1.5 text-sm font-medium text-foreground/90">
         {label}
+        {en && <span className="text-xs font-normal text-muted/70">{en}</span>}
       </span>
       <input
         {...props}

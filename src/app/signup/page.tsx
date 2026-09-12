@@ -185,6 +185,7 @@ export default function SignupPage() {
                 </svg>
               </div>
               <h1 className="mt-5 text-3xl font-extrabold text-neutral-900 sm:mt-6 sm:text-5xl">구독 완료!</h1>
+              <p className="mt-1 text-sm font-medium text-neutral-400">Subscription complete!</p>
               {memberName && (
                 <p className="mt-2 text-lg font-bold text-emerald-600 sm:text-xl">
                   {memberName} 님
@@ -197,9 +198,11 @@ export default function SignupPage() {
               <div>
                 <CouponTicket />
                 <p className="mt-3 text-base font-extrabold text-neutral-900 sm:text-lg">이 화면을 직원에게 보여주세요</p>
+                <p className="text-xs font-medium text-neutral-400">Please show this screen to our staff</p>
                 <p className="mt-1.5 text-sm text-neutral-500">
                   구독 확인 후 <b className="text-emerald-600">카페 쿠폰</b>을 드립니다.
                 </p>
+                <p className="mt-0.5 text-xs text-neutral-400">Get a <b className="text-emerald-500">cafe coupon</b> after verification.</p>
               </div>
             </div>
 
@@ -218,6 +221,7 @@ export default function SignupPage() {
             >
               <HomeIcon className="h-5 w-5 text-emerald-600" />
               홈으로 가기
+              <span className="text-xs font-normal text-neutral-400">Home</span>
             </button>
           </div>
         </div>
@@ -241,6 +245,7 @@ export default function SignupPage() {
       <form onSubmit={onSubmit} noValidate className="space-y-4">
           <Field
             label="아이디"
+            en="ID"
             name="login_id"
             type="text"
             placeholder="원하는 아이디"
@@ -253,6 +258,7 @@ export default function SignupPage() {
           />
           <Field
             label="비밀번호"
+            en="Password"
             name="password"
             type="password"
             placeholder="6자 이상"
@@ -264,6 +270,7 @@ export default function SignupPage() {
           />
           <Field
             label="비밀번호 확인"
+            en="Confirm password"
             name="password2"
             type="password"
             placeholder="비밀번호 재입력"
@@ -273,23 +280,28 @@ export default function SignupPage() {
             value={password2}
             onChange={(e) => setPassword2(korToEng(e.target.value))}
           />
-          <Field label="이름" name="name" type="text" placeholder="홍길동" required autoComplete="name" />
+          <Field label="이름" en="Name" name="name" type="text" placeholder="홍길동" required autoComplete="name" />
 
           <div>
-            <span className="mb-2 block text-sm font-medium text-foreground/90">성별</span>
+            <span className="mb-2 flex items-baseline gap-1.5 text-sm font-medium text-foreground/90">
+              성별<span className="text-xs font-normal text-muted/70">Gender</span>
+            </span>
             <div className="flex gap-2">
-              {["남", "여"].map((g) => (
+              {[
+                { k: "남", en: "Male" },
+                { k: "여", en: "Female" },
+              ].map((g) => (
                 <button
                   type="button"
-                  key={g}
-                  onClick={() => setGender(g)}
+                  key={g.k}
+                  onClick={() => setGender(g.k)}
                   className={`flex-1 rounded-xl border py-3 text-sm font-semibold transition-colors ${
-                    gender === g
+                    gender === g.k
                       ? "border-accent bg-accent text-on-dark"
                       : "border-border bg-surface text-muted hover:text-foreground"
                   }`}
                 >
-                  {g}
+                  {g.k} <span className="text-xs font-normal opacity-70">{g.en}</span>
                 </button>
               ))}
             </div>
@@ -298,6 +310,7 @@ export default function SignupPage() {
           <div>
             <Field
               label="연락처"
+              en="Phone"
               name="phone"
               type="tel"
               inputMode="numeric"
@@ -323,6 +336,7 @@ export default function SignupPage() {
             />
             <span className="text-muted">
               <span className="font-semibold text-foreground">[필수]</span> 개인정보 수집·이용에 동의합니다.
+              <span className="text-xs font-normal text-muted/70"> (I agree to the collection and use of my personal information.)</span>
               <span className="mt-0.5 block text-xs text-muted/80">
                 수집 항목: 아이디·이름·성별·연락처 / 목적: 회원 관리 및 행사 안내 / 보유: 회원 탈퇴 시까지
               </span>
@@ -341,6 +355,7 @@ export default function SignupPage() {
             className="w-full rounded-full bg-accent py-3.5 font-bold text-on-dark transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "구독 처리 중…" : "구독하기"}
+            {!loading && <span className="ml-1.5 text-xs font-normal opacity-70">Subscribe</span>}
           </button>
         </form>
     </AuthShell>
