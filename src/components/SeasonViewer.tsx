@@ -1,12 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "@/lib/i18n/client";
+import type { Messages } from "@/lib/i18n/config";
+
+const messages: Messages<{ prev: string; next: string }> = {
+  ko: { prev: "이전", next: "다음" },
+  en: { prev: "Previous", next: "Next" },
+  zh: { prev: "上一张", next: "下一张" },
+};
 
 type Slice = { label: string; img: string };
 
 export function SeasonViewer({ slices }: { slices: Slice[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const t = messages[useLocale()];
   const n = slices.length;
   const go = (i: number) => setActive(((i % n) + n) % n);
 
@@ -41,14 +50,14 @@ export function SeasonViewer({ slices }: { slices: Slice[] }) {
 
           <button
             onClick={() => go(active - 1)}
-            aria-label="이전"
+            aria-label={t.prev}
             className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm"
           >
             ‹
           </button>
           <button
             onClick={() => go(active + 1)}
-            aria-label="다음"
+            aria-label={t.next}
             className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm"
           >
             ›

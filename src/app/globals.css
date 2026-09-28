@@ -50,6 +50,11 @@ body {
   overflow-wrap: break-word;
 }
 
+/* 중국어는 띄어쓰기가 없어 keep-all 이면 줄바꿈이 안 된다 → 글자 단위 줄바꿈 허용 */
+html:lang(zh) body {
+  word-break: normal;
+}
+
 h1, h2, h3, h4, h5 {
   font-family: var(--font-sans);
   font-weight: 800;

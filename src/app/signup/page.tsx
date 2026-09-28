@@ -5,10 +5,176 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useUser } from "@/lib/useUser";
-import { idToEmail, validateId } from "@/lib/authId";
+import { idToEmail, localizeAuthError, validateId } from "@/lib/authId";
 import { korToEng } from "@/lib/korToEng";
 import { AuthShell } from "@/components/AuthShell";
 import { Field } from "@/components/ui/Field";
+import type { Messages } from "@/lib/i18n/config";
+import { useLocale } from "@/lib/i18n/client";
+
+const messages: Messages<{
+  testName: string;
+  errName: string;
+  errPwLength: string;
+  errPwMismatch: string;
+  errPhone: string;
+  errGender: string;
+  errAgree: string;
+  errGeneric: string;
+  doneTitle: string;
+  honorific: (name: string) => string;
+  showStaff: string;
+  couponBefore: string;
+  coupon: string;
+  couponAfter: string;
+  testNote: string;
+  home: string;
+  title: string;
+  subtitle: string;
+  already: string;
+  login: string;
+  idLabel: string;
+  idPlaceholder: string;
+  pwLabel: string;
+  pwPlaceholder: string;
+  pw2Label: string;
+  pw2Placeholder: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  genderLabel: string;
+  male: string;
+  female: string;
+  phoneLabel: string;
+  phoneNote: string;
+  required: string;
+  agree: string;
+  agreeDetail: string;
+  submitting: string;
+  submit: string;
+}> = {
+  ko: {
+    testName: "테스트",
+    errName: "이름을 입력해주세요.",
+    errPwLength: "비밀번호는 6자 이상으로 입력해주세요.",
+    errPwMismatch: "비밀번호가 일치하지 않습니다.",
+    errPhone: "연락처를 입력해주세요.",
+    errGender: "성별을 선택해주세요.",
+    errAgree: "개인정보 수집·이용에 동의해주세요.",
+    errGeneric: "가입 중 오류가 발생했습니다.",
+    doneTitle: "구독 완료!",
+    honorific: (name) => `${name} 님`,
+    showStaff: "이 화면을 직원에게 보여주세요",
+    couponBefore: "구독 확인 후 ",
+    coupon: "카페 쿠폰",
+    couponAfter: "을 드립니다.",
+    testNote: "🧪 테스트 화면 · 실제로 저장되지 않았습니다",
+    home: "홈으로 가기",
+    title: "구독하기",
+    subtitle: "네이처 스테이의 회원이 되어 특별한 혜택을 누리세요.",
+    already: "이미 회원이신가요?",
+    login: "로그인",
+    idLabel: "아이디",
+    idPlaceholder: "원하는 아이디",
+    pwLabel: "비밀번호",
+    pwPlaceholder: "6자 이상",
+    pw2Label: "비밀번호 확인",
+    pw2Placeholder: "비밀번호 재입력",
+    nameLabel: "이름",
+    namePlaceholder: "홍길동",
+    genderLabel: "성별",
+    male: "남",
+    female: "여",
+    phoneLabel: "연락처",
+    phoneNote: "행사 홍보 발송 목적 외에 다른 용도로 사용되지 않습니다.",
+    required: "[필수]",
+    agree: "개인정보 수집·이용에 동의합니다.",
+    agreeDetail:
+      "수집 항목: 아이디·이름·성별·연락처 / 목적: 회원 관리 및 행사 안내 / 보유: 회원 탈퇴 시까지",
+    submitting: "구독 처리 중…",
+    submit: "구독하기",
+  },
+  en: {
+    testName: "Test",
+    errName: "Please enter your name.",
+    errPwLength: "Password must be at least 6 characters.",
+    errPwMismatch: "Passwords don't match.",
+    errPhone: "Please enter your phone number.",
+    errGender: "Please select your gender.",
+    errAgree: "Please agree to the collection and use of your personal information.",
+    errGeneric: "Something went wrong while signing up. Please try again.",
+    doneTitle: "You're subscribed!",
+    honorific: (name) => name,
+    showStaff: "Please show this screen to our staff",
+    couponBefore: "Once we confirm your subscription, you'll receive a ",
+    coupon: "cafe coupon",
+    couponAfter: ".",
+    testNote: "🧪 Test screen · Nothing was actually saved",
+    home: "Back to home",
+    title: "Subscribe",
+    subtitle: "Become a Nature Stay member and enjoy exclusive benefits.",
+    already: "Already a member?",
+    login: "Log in",
+    idLabel: "ID",
+    idPlaceholder: "Choose an ID",
+    pwLabel: "Password",
+    pwPlaceholder: "At least 6 characters",
+    pw2Label: "Confirm password",
+    pw2Placeholder: "Re-enter password",
+    nameLabel: "Name",
+    namePlaceholder: "Jane Doe",
+    genderLabel: "Gender",
+    male: "Male",
+    female: "Female",
+    phoneLabel: "Phone",
+    phoneNote: "Used only to send you event news, and never for anything else.",
+    required: "[Required]",
+    agree: "I agree to the collection and use of my personal information.",
+    agreeDetail:
+      "Collected: ID, name, gender, phone / Purpose: member management and event updates / Kept until you cancel your membership",
+    submitting: "Subscribing…",
+    submit: "Subscribe",
+  },
+  zh: {
+    testName: "测试",
+    errName: "请输入姓名。",
+    errPwLength: "密码至少需要 6 位。",
+    errPwMismatch: "两次输入的密码不一致。",
+    errPhone: "请输入联系电话。",
+    errGender: "请选择性别。",
+    errAgree: "请同意个人信息的收集与使用。",
+    errGeneric: "注册时出错，请稍后重试。",
+    doneTitle: "订阅成功！",
+    honorific: (name) => name,
+    showStaff: "请向工作人员出示此页面",
+    couponBefore: "确认订阅后，即可领取",
+    coupon: "咖啡优惠券",
+    couponAfter: "。",
+    testNote: "🧪 测试页面 · 数据未实际保存",
+    home: "返回首页",
+    title: "立即订阅",
+    subtitle: "成为 Nature Stay 会员，尊享专属福利。",
+    already: "已经是会员？",
+    login: "登录",
+    idLabel: "账号",
+    idPlaceholder: "设置您的账号",
+    pwLabel: "密码",
+    pwPlaceholder: "至少 6 位",
+    pw2Label: "确认密码",
+    pw2Placeholder: "再次输入密码",
+    nameLabel: "姓名",
+    namePlaceholder: "张三",
+    genderLabel: "性别",
+    male: "男",
+    female: "女",
+    phoneLabel: "联系电话",
+    phoneNote: "仅用于发送活动信息，不会用于其他用途。",
+    required: "[必选]",
+    agree: "我同意收集和使用个人信息。",
+    agreeDetail: "收集项目：账号、姓名、性别、联系电话 / 目的：会员管理及活动通知 / 保存期限：至注销会员为止",
+    submitting: "订阅中…",
+    submit: "立即订阅",
+  },
+};
 
 /** 숫자만 남겨 010-1234-5678 형태로 하이픈을 자동으로 붙인다. */
 function formatPhone(value: string) {
@@ -59,6 +225,10 @@ function CouponTicket() {
 export default function SignupPage() {
   const router = useRouter();
   const { user, ready } = useUser();
+  const locale = useLocale();
+  const t = messages[locale];
+  // 외국인용 영어 병기(작게)는 한국어 화면에서만 노출한다.
+  const echo = locale === "ko";
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -95,19 +265,19 @@ export default function SignupPage() {
     if (loginId.toLowerCase() === "test") {
       setError(null);
       setTestMode(true);
-      setMemberName(name || "테스트");
+      setMemberName(name || t.testName);
       setDone(true);
       return;
     }
 
-    const idErr = validateId(loginId);
+    const idErr = validateId(loginId, locale);
     if (idErr) return setError(idErr);
-    if (!name) return setError("이름을 입력해주세요.");
-    if (password.length < 6) return setError("비밀번호는 6자 이상으로 입력해주세요.");
-    if (password !== password2) return setError("비밀번호가 일치하지 않습니다.");
-    if (!phoneVal) return setError("연락처를 입력해주세요.");
-    if (!gender) return setError("성별을 선택해주세요.");
-    if (!agreed) return setError("개인정보 수집·이용에 동의해주세요.");
+    if (!name) return setError(t.errName);
+    if (password.length < 6) return setError(t.errPwLength);
+    if (password !== password2) return setError(t.errPwMismatch);
+    if (!phoneVal) return setError(t.errPhone);
+    if (!gender) return setError(t.errGender);
+    if (!agreed) return setError(t.errAgree);
 
     setLoading(true);
     // 여기부터 가입 성공 시 세션이 생겨 user가 채워진다.
@@ -153,7 +323,7 @@ export default function SignupPage() {
       setMemberName(name);
       setDone(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "가입 중 오류가 발생했습니다.");
+      setError(err instanceof Error ? localizeAuthError(err.message, locale) : t.errGeneric);
     } finally {
       setLoading(false);
       // 완료(done)면 done이 리다이렉트를 막으므로 잠금을 풀어도 안전하고,
@@ -184,11 +354,11 @@ export default function SignupPage() {
                   <path d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h1 className="mt-5 text-3xl font-extrabold text-neutral-900 sm:mt-6 sm:text-5xl">구독 완료!</h1>
-              <p className="mt-1 text-sm font-medium text-neutral-400">Subscription complete!</p>
+              <h1 className="mt-5 text-3xl font-extrabold text-neutral-900 sm:mt-6 sm:text-5xl">{t.doneTitle}</h1>
+              {echo && <p className="mt-1 text-sm font-medium text-neutral-400">Subscription complete!</p>}
               {memberName && (
                 <p className="mt-2 text-lg font-bold text-emerald-600 sm:text-xl">
-                  {memberName} 님
+                  {t.honorific(memberName)}
                 </p>
               )}
             </div>
@@ -197,18 +367,18 @@ export default function SignupPage() {
             <div className="mt-7 rounded-2xl border border-emerald-200 bg-emerald-50/60 px-5 py-6 text-center sm:mt-8 sm:px-6 sm:py-7">
               <div>
                 <CouponTicket />
-                <p className="mt-3 text-base font-extrabold text-neutral-900 sm:text-lg">이 화면을 직원에게 보여주세요</p>
-                <p className="text-xs font-medium text-neutral-400">Please show this screen to our staff</p>
+                <p className="mt-3 text-base font-extrabold text-neutral-900 sm:text-lg">{t.showStaff}</p>
+                {echo && <p className="text-xs font-medium text-neutral-400">Please show this screen to our staff</p>}
                 <p className="mt-1.5 text-sm text-neutral-500">
-                  구독 확인 후 <b className="text-emerald-600">카페 쿠폰</b>을 드립니다.
+                  {t.couponBefore}<b className="text-emerald-600">{t.coupon}</b>{t.couponAfter}
                 </p>
-                <p className="mt-0.5 text-xs text-neutral-400">Get a <b className="text-emerald-500">cafe coupon</b> after verification.</p>
+                {echo && <p className="mt-0.5 text-xs text-neutral-400">Get a <b className="text-emerald-500">cafe coupon</b> after verification.</p>}
               </div>
             </div>
 
             {testMode && (
               <p className="mt-4 text-center text-xs font-bold text-emerald-600">
-                🧪 테스트 화면 · 실제로 저장되지 않았습니다
+                {t.testNote}
               </p>
             )}
 
@@ -220,8 +390,8 @@ export default function SignupPage() {
               className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white py-3.5 text-base font-bold text-neutral-900 transition-colors hover:border-emerald-400 hover:text-emerald-600 sm:mt-7 sm:py-4"
             >
               <HomeIcon className="h-5 w-5 text-emerald-600" />
-              홈으로 가기
-              <span className="text-xs font-normal text-neutral-400">Home</span>
+              {t.home}
+              {echo && <span className="text-xs font-normal text-neutral-400">Home</span>}
             </button>
           </div>
         </div>
@@ -231,24 +401,24 @@ export default function SignupPage() {
 
   return (
     <AuthShell
-      title="구독하기"
-      subtitle="네이처 스테이의 회원이 되어 특별한 혜택을 누리세요."
+      title={t.title}
+      subtitle={t.subtitle}
       footer={
         <>
-          이미 회원이신가요?{" "}
+          {t.already}{" "}
           <Link href="/login" className="font-bold text-accent hover:text-accent-strong">
-            로그인
+            {t.login}
           </Link>
         </>
       }
     >
       <form onSubmit={onSubmit} noValidate className="space-y-4">
           <Field
-            label="아이디"
-            en="ID"
+            label={t.idLabel}
+            en={echo ? "ID" : undefined}
             name="login_id"
             type="text"
-            placeholder="원하는 아이디"
+            placeholder={t.idPlaceholder}
             required
             autoComplete="username"
             autoCapitalize="none"
@@ -257,11 +427,11 @@ export default function SignupPage() {
             onChange={(e) => setLoginId(korToEng(e.target.value))}
           />
           <Field
-            label="비밀번호"
-            en="Password"
+            label={t.pwLabel}
+            en={echo ? "Password" : undefined}
             name="password"
             type="password"
-            placeholder="6자 이상"
+            placeholder={t.pwPlaceholder}
             required
             minLength={6}
             autoComplete="new-password"
@@ -269,27 +439,37 @@ export default function SignupPage() {
             onChange={(e) => setPassword(korToEng(e.target.value))}
           />
           <Field
-            label="비밀번호 확인"
-            en="Confirm password"
+            label={t.pw2Label}
+            en={echo ? "Confirm password" : undefined}
             name="password2"
             type="password"
-            placeholder="비밀번호 재입력"
+            placeholder={t.pw2Placeholder}
             required
             minLength={6}
             autoComplete="new-password"
             value={password2}
             onChange={(e) => setPassword2(korToEng(e.target.value))}
           />
-          <Field label="이름" en="Name" name="name" type="text" placeholder="홍길동" required autoComplete="name" />
+          <Field
+            label={t.nameLabel}
+            en={echo ? "Name" : undefined}
+            name="name"
+            type="text"
+            placeholder={t.namePlaceholder}
+            required
+            autoComplete="name"
+          />
 
           <div>
             <span className="mb-2 flex items-baseline gap-1.5 text-sm font-medium text-foreground/90">
-              성별<span className="text-xs font-normal text-muted/70">Gender</span>
+              {t.genderLabel}
+              {echo && <span className="text-xs font-normal text-muted/70">Gender</span>}
             </span>
             <div className="flex gap-2">
+              {/* k = DB에 저장되는 값(남/여) — 언어와 무관하게 유지 */}
               {[
-                { k: "남", en: "Male" },
-                { k: "여", en: "Female" },
+                { k: "남", label: t.male, en: "Male" },
+                { k: "여", label: t.female, en: "Female" },
               ].map((g) => (
                 <button
                   type="button"
@@ -301,7 +481,8 @@ export default function SignupPage() {
                       : "border-border bg-surface text-muted hover:text-foreground"
                   }`}
                 >
-                  {g.k} <span className="text-xs font-normal opacity-70">{g.en}</span>
+                  {g.label}
+                  {echo && <> <span className="text-xs font-normal opacity-70">{g.en}</span></>}
                 </button>
               ))}
             </div>
@@ -309,8 +490,8 @@ export default function SignupPage() {
 
           <div>
             <Field
-              label="연락처"
-              en="Phone"
+              label={t.phoneLabel}
+              en={echo ? "Phone" : undefined}
               name="phone"
               type="tel"
               inputMode="numeric"
@@ -321,7 +502,7 @@ export default function SignupPage() {
               onChange={(e) => setPhone(formatPhone(e.target.value))}
             />
             <p className="mt-1.5 text-xs text-muted/80">
-              행사 홍보 발송 목적 외에 다른 용도로 사용되지 않습니다.
+              {t.phoneNote}
             </p>
           </div>
 
@@ -335,11 +516,11 @@ export default function SignupPage() {
               className="mt-0.5 h-5 w-5 shrink-0 accent-accent"
             />
             <span className="text-muted">
-              <span className="font-semibold text-foreground">[필수]</span> 개인정보 수집·이용에 동의합니다.
-              <span className="text-xs font-normal text-muted/70"> (I agree to the collection and use of my personal information.)</span>
-              <span className="mt-0.5 block text-xs text-muted/80">
-                수집 항목: 아이디·이름·성별·연락처 / 목적: 회원 관리 및 행사 안내 / 보유: 회원 탈퇴 시까지
-              </span>
+              <span className="font-semibold text-foreground">{t.required}</span> {t.agree}
+              {echo && (
+                <span className="text-xs font-normal text-muted/70"> (I agree to the collection and use of my personal information.)</span>
+              )}
+              <span className="mt-0.5 block text-xs text-muted/80">{t.agreeDetail}</span>
             </span>
           </label>
 
@@ -354,8 +535,8 @@ export default function SignupPage() {
             disabled={loading || !agreed}
             className="w-full rounded-full bg-accent py-3.5 font-bold text-on-dark transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {loading ? "구독 처리 중…" : "구독하기"}
-            {!loading && <span className="ml-1.5 text-xs font-normal opacity-70">Subscribe</span>}
+            {loading ? t.submitting : t.submit}
+            {!loading && echo && <span className="ml-1.5 text-xs font-normal opacity-70">Subscribe</span>}
           </button>
         </form>
     </AuthShell>
