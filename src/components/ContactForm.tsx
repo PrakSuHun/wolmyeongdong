@@ -36,13 +36,13 @@ const messages: Messages<{
     submit: "Send Message",
   },
   zh: {
-    sentTitle: "您的咨询已提交",
-    sentDesc: "我们会尽快回复您，谢谢！",
+    sentTitle: "你的咨询已提交",
+    sentDesc: "我们会尽快回复你，谢谢！",
     name: "姓名",
     namePlaceholder: "张三",
     email: "邮箱",
     message: "咨询内容",
-    messagePlaceholder: "请输入您想咨询的内容。",
+    messagePlaceholder: "请输入你想咨询的内容。",
     submit: "发送咨询",
   },
 };

@@ -64,7 +64,7 @@ const messages: Messages<{
       { name: "The Lawn", tag: "Lawn", desc: "Lie back on the wide green lawn, gaze up at the sky and take a long, deep breath." },
       { name: "Wolmyeong Lake", tag: "Lake", desc: "Emerald ripples and cool, rushing falls. The heat and the heavy thoughts simply wash away." },
       { name: "Oasis Falls", tag: "Waterfall", desc: "The oldest of Wolmyeong-dong's three waterfalls. Unlike its two grand neighbors, it keeps a neat, natural charm all its own." },
-      { name: "The Masterpiece", tag: "Rock Garden", desc: "200 m wide and 35 m high, the world's largest rock landscape. Hundreds of natural stones, pines and flowers come together in a grand harmony — a labor of devotion, rebuilt after collapsing five times." },
+      { name: "The Masterpiece", tag: "Rock Garden", desc: "At 200 m wide and 35 m high, this is the world's largest rock landscape. Hundreds of natural stones, pine trees, and flowers come together in a magnificent harmony—a remarkable masterpiece rebuilt five times after collapsing." },
     ],
   },
   zh: {
@@ -74,13 +74,13 @@ const messages: Messages<{
     spotsTitle: "代表景点",
     spotsDesc: "提前领略 Nature Stay 各处的美丽景点。",
     seasonsTitle: "四季各有风貌",
-    seasonsDesc: "春花、夏溪、秋枫、冬雪。无论何时到访，都有崭新的风景在等候您。",
+    seasonsDesc: "春花、夏溪、秋枫、冬雪。无论何时到访，都有崭新的风景在等候你。",
     seasons: ["春", "夏", "秋", "冬", "夜"],
     spots: [
       { name: "草坪", tag: "草坪", desc: "躺在辽阔的绿色草坪上，仰望天空，深深地吸一口气。" },
       { name: "月明湖", tag: "湖泊", desc: "翡翠般的碧波与清凉的瀑布。炎热与烦忧，都在不知不觉间被一扫而空。" },
       { name: "绿洲瀑布", tag: "瀑布", desc: "月明洞三座瀑布中历史最悠久的一座。不同于另外两座的雄伟壮观，这里保留着清雅自然的韵味。" },
-      { name: "野心之作", tag: "石景", desc: "宽200米、高35米，世界最大规模的石景。数百块天然石与松树、花卉交相辉映，气势恢宏；五度倒塌又重新垒起，是一部凝聚执着的杰作。" },
+      { name: "野心之作", tag: "石景", desc: "宽 200 米、高 35 米，是世界最大规模的石景。数百块天然石、松树与花卉交相辉映，气势恢宏；历经五次倒塌后重新堆砌而成，是一件凝聚匠心与坚持的杰作。" },
     ],
   },
 };

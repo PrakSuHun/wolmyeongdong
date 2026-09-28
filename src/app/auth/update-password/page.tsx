@@ -61,7 +61,7 @@ const messages: Messages<{
   },
   zh: {
     title: "设置新密码",
-    subtitle: "请输入您要使用的新密码。",
+    subtitle: "请输入你要使用的新密码。",
     mismatch: "两次输入的密码不一致。",
     failed: "修改时出错，请稍后重试。",
     doneTitle: "✅ 密码已修改",

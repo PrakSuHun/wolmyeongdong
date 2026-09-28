@@ -53,7 +53,7 @@ const messages: Messages<{
         a: "Nature Stay is located in Jinsan-myeon, Geumsan-gun, Chungcheongnam-do, South Korea.\n\n• By car: Enter 'Wolmyeong-dong' (월명동) in your navigation and it will guide you to Myeongmakgol Parking Lot. After parking, head to the information desk in front of Nature Stay to complete entry.\n• By public transport: From Geumsan or Majeon Intercity Bus Terminal, it's about a 20-minute taxi ride. (Group transport can be arranged with an advance reservation.)\n• Shuttle bus: For some events, shuttle buses run by churches or local groups are available.",
       },
       { q: "How do I sign up?", a: "Tap the 'Sign up' button at the top and enter just your name, email and password — that's it. Membership is free." },
-      { q: "What are the benefits of membership?", a: "You'll be the first to hear about member-only programs and upcoming events, and you can join a range of member activities such as photo contests." },
+      { q: "What are the benefits of membership?", a: "You'll be the first to hear about member-only programs and upcoming events, and you can join a range of member activities such as photography contests." },
       { q: "Is my personal information kept safe?", a: "All member information is securely encrypted and managed, and it is never shared with third parties without your consent." },
     ],
   },
@@ -64,7 +64,7 @@ const messages: Messages<{
     items: [
       {
         q: "任何人都可以参观 Nature Stay 吗？",
-        a: "原则上，只有在基督教福音宣教会正式信徒的陪同下才可进入 Nature Stay。我们不收取门票；即使您没有宗教信仰，只要想在大自然中休憩，或想体验这片特别的空间，都热烈欢迎。",
+        a: "原则上，只有在基督教福音宣教会正式信徒的陪同下才可进入 Nature Stay。我们不收取门票；即使你没有宗教信仰，只要想在大自然中休憩，或想体验这片特别的空间，都热烈欢迎。",
       },
       {
         q: "参观需要提前预约吗？",
@@ -75,8 +75,8 @@ const messages: Messages<{
         a: "Nature Stay 位于韩国忠清南道锦山郡珍山面。\n\n• 自驾：在导航中输入「월명동（月明洞）」，即可导航至明幕谷停车场。停车后，请前往 Nature Stay 门前的服务台办理入场手续。\n• 公共交通：抵达锦山或马田长途汽车站后，乘出租车约 20 分钟。（提前预约可安排团体车辆接送）\n• 班车：部分活动期间，可乘坐由教会或地区团体运营的班车。",
       },
       { q: "如何注册会员？", a: "点击页面上方的「注册」按钮，只需填写姓名、邮箱和密码即可完成注册。注册完全免费。" },
-      { q: "成为会员有什么好处？", a: "您可以第一时间收到会员专属活动资讯和各类活动通知，还能参加摄影比赛等丰富的会员活动。" },
-      { q: "会员信息会得到安全保护吗？", a: "所有会员信息均经过安全加密管理，未经您的同意绝不会提供给第三方。" },
+      { q: "成为会员有什么好处？", a: "你可以第一时间收到会员专属活动资讯和各类活动通知，还能参加摄影比赛等丰富的会员活动。" },
+      { q: "会员信息会得到安全保护吗？", a: "所有会员信息均经过安全加密管理，未经你的同意绝不会提供给第三方。" },
     ],
   },
 };

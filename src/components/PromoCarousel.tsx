@@ -78,7 +78,7 @@ const messages: Messages<{
   },
   en: {
     slides: [
-      { badge: "Open year-round", title: "Templestay", highlight: "Time away to reconnect with yourself", date: "Open for sign-ups year-round" },
+      { badge: "Open year-round", title: "Temple Stay", highlight: "Time away to reconnect with yourself", date: "Open for sign-ups year-round" },
       { badge: "Autumn Festival", title: "Cave Exploration", highlight: "An autumn adventure into a mysterious cave", date: "Coming autumn 2026" },
       { badge: "Autumn Festival", title: "Autumn Leaves BBQ Party", highlight: "Fall foliage, roasted chestnuts & a whole-pig BBQ", date: "October, peak foliage season" },
       { badge: "Autumn Festival", title: "Stargazing Festival", highlight: "Showers of stars, shooting stars & telescopes", date: "Coming autumn nights 2026" },
@@ -93,7 +93,7 @@ const messages: Messages<{
     slideLabel: (n) => `Slide ${n}`,
     bannerTitleMember: (name) => `🎉 ${name}, check out what's happening now!`,
     bannerTitleGuest: "🎁 Subscribe for event news!",
-    bannerDescMember: "Templestay is open for sign-ups now — we'll let you know when other events open.",
+    bannerDescMember: "Temple Stay is open for sign-ups now — we'll let you know when other events open.",
     bannerDescGuest: "Be the first to hear about subscriber-only experiences and events.",
     bannerCtaMember: "See events",
     bannerCtaGuest: "Log in / Subscribe",
@@ -103,7 +103,7 @@ const messages: Messages<{
       { badge: "常年招募", title: "寺院寄宿", highlight: "暂别日常，认识自我的时光", date: "常年招募中" },
       { badge: "秋季庆典", title: "洞穴探险体验", highlight: "走进神秘洞穴的秋日探险", date: "预计2026年秋季" },
       { badge: "秋季庆典", title: "红叶烧烤派对", highlight: "赏红叶、吃烤栗子，还有烤全猪", date: "10月红叶最佳观赏期" },
-      { badge: "秋季庆典", title: "夜间观星节", highlight: "漫天繁星与流星，还有天文望远镜", date: "预计2026年秋夜" },
+      { badge: "秋季庆典", title: "夜间观星庆典", highlight: "漫天繁星与流星，还有天文望远镜", date: "预计2026年秋夜" },
     ],
     live: "进行中",
     soon: "即将开放",

@@ -39,10 +39,10 @@ const messages: Messages<{
     logout: "Log out",
   },
   zh: {
-    metaTitle: "我的主页 — Nature Stay",
+    metaTitle: "我的页面 — Nature Stay",
     member: "会员",
-    welcome: (name) => `${name}，欢迎您 👋`,
-    thanks: "感谢您成为 Nature Stay 的会员。",
+    welcome: (name) => `${name}，欢迎你 👋`,
+    thanks: "感谢你成为 Nature Stay 的会员。",
     email: "邮箱",
     joined: "注册日期",
     exclusiveTitle: "会员专享内容",

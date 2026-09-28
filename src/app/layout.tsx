@@ -13,14 +13,14 @@ const meta: Messages<Metadata> = {
       "네이처 스테이에서 펼쳐지는 아름다운 자연과 다양한 콘텐츠. 지금 회원이 되어 특별한 경험을 시작하세요.",
   },
   en: {
-    title: "Nature Stay — Discover a New You in Nature",
+    title: "Nature Stay — Discover a new you in nature.",
     description:
-      "Beautiful nature and a variety of experiences at Nature Stay. Become a member today and start something special.",
+      "Experience beautiful nature and a variety of activities at Nature Stay. Become a member today and start something special.",
   },
   zh: {
-    title: "Nature Stay 自然栖居 — 在自然中遇见全新的自己",
+    title: "Nature Stay — 在自然中遇见全新的自己。",
     description:
-      "在 Nature Stay 感受美丽的自然与丰富多彩的体验。立即成为会员，开启特别的旅程。",
+      "在 Nature Stay 感受美丽自然与丰富多彩的体验。立即成为会员，开启特别的旅程。",
   },
 };
 

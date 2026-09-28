@@ -52,7 +52,7 @@ const messages: Messages<{
   },
   zh: {
     title: "找回密码",
-    subtitle: "我们会向您的注册邮箱发送密码重置链接。",
+    subtitle: "我们会向你的注册邮箱发送密码重置链接。",
     forgotEmail: "想不起邮箱了？",
     findEmail: "找回账号（邮箱）",
     sentTitle: "✉️ 邮件已发送",

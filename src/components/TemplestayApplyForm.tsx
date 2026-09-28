@@ -66,7 +66,7 @@ const messages: Messages<{
     phoneLabel: "Phone number",
     phoneHelp: "Leave your number and a guide will arrange the date and time with you.",
     submitting: "Submitting…",
-    submit: "Apply for Templestay",
+    submit: "Apply for Temple Stay",
   },
   zh: {
     required: "请填写所有项目。",

@@ -58,7 +58,7 @@ const messages: Messages<{
   en: {
     slides: [
       { badge: "Autumn Festival", title: "Cave Exploration", tagline: "An autumn adventure deep into a mysterious cave" },
-      { badge: "Autumn Festival", title: "Autumn Leaves BBQ Party", tagline: "Roasted chestnuts & whole-pig BBQ amid Daedunsan's famous foliage" },
+      { badge: "Autumn Festival", title: "Autumn Leaves BBQ Party", tagline: "Roasted chestnuts & whole-pig BBQ amid Mount Daedun's famous foliage" },
       { badge: "Autumn Festival", title: "Stargazing Festival", tagline: "Showers of stars, shooting stars, and telescopes too" },
       { badge: "Winter Festival", title: "Ice Sledding Camp", tagline: "Ice sleds, snow sleds & roasted sweet potatoes — all free" },
       { badge: "Culture Festival", title: "Stone & Wood Festival & Concert", tagline: "A lively lineup of cultural festivals, all year long" },
@@ -78,7 +78,7 @@ const messages: Messages<{
     slides: [
       { badge: "秋季庆典", title: "洞穴探险体验", tagline: "走进神秘洞穴的秋日探险" },
       { badge: "秋季庆典", title: "红叶烧烤派对", tagline: "在大芚山红叶胜地享用烤栗子与烤全猪" },
-      { badge: "秋季庆典", title: "夜间观星节", tagline: "漫天繁星与流星，还有天文望远镜" },
+      { badge: "秋季庆典", title: "夜间观星庆典", tagline: "漫天繁星与流星，还有天文望远镜" },
       { badge: "冬季庆典", title: "冰橇露营", tagline: "冰橇 · 雪橇 · 烤红薯派对，免费尽情畅玩" },
       { badge: "文化庆典", title: "石·木庆典 & 音乐会", tagline: "持续上演的多彩文化庆典" },
     ],

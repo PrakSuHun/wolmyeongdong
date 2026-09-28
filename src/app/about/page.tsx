@@ -40,9 +40,9 @@ const messages: Messages<{
     storyP2:
       "We hope everyone who visits finds rest in nature's beauty, connects with new people, and leaves with renewed energy.",
     values: [
-      { title: "Nature As It Is", desc: "Mountains, lakes and gardens, tended by hand for over 30 years, welcome you with a different face every season." },
-      { title: "Rest & Renewal", desc: "Set aside your busy days and give yourself time to restore body and mind." },
-      { title: "Room to Grow", desc: "Discover a new side of yourself through a variety of programs and encounters." },
+      { title: "Nature, Just as It Is", desc: "Mountains, lakes and gardens, tended by hand for over 30 years, welcome you with a different face every season." },
+      { title: "Rest & Rejuvenation", desc: "Set aside your busy days and give yourself time to restore body and mind." },
+      { title: "A Journey of Growth", desc: "Discover a new you through a variety of programs and encounters." },
     ],
   },
   zh: {
@@ -54,9 +54,9 @@ const messages: Messages<{
       "Nature Stay 坐落于深山脚下清幽的大自然之中。春天繁花盛开，夏天溪水清凉，秋天红叶满山，冬天则是一片纯白雪景。",
     storyP2: "愿每一位到访的朋友都能在自然之美中得到休憩，与形形色色的人相聚交流，重新充满活力。",
     values: [
-      { title: "原汁原味的自然", desc: "三十余年亲手打理的山峦、湖泊与庭园，四季以不同的面貌迎接您。" },
+      { title: "原生态的自然", desc: "三十余年亲手打理的山峦、湖泊与庭园，四季以不同的面貌迎接你。" },
       { title: "休憩与疗愈", desc: "放下忙碌的日常，送给自己一段修复身心的时光。" },
-      { title: "成长的体验", desc: "在丰富的活动与相遇中，发现全新的自己。" },
+      { title: "成长之旅", desc: "在丰富的活动与相遇中，遇见全新的自己。" },
     ],
   },
 };

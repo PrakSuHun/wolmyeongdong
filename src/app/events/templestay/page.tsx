@@ -40,22 +40,22 @@ const messages: Messages<{
     formTitle: "신청서 작성",
   },
   en: {
-    metaTitle: "Templestay Application — Nature Stay",
-    coverAlt: "Templestay — time to step away from everyday life and get to know yourself",
+    metaTitle: "Temple Stay Application — Nature Stay",
+    coverAlt: "Temple Stay — time to step away from everyday life and get to know yourself",
     programAlt:
-      "Templestay program — banquet hall, pine art guide, meditation & wish box, a letter to yourself, landscape guide, café tea time",
+      "Temple Stay program — banquet hall, pine art guide, meditation & wish box, a letter to yourself, landscape guide, café tea-time",
     hello: "Hello! 😄",
-    thanks: "Thank you for applying for the Templestay. Here are a few things to know before you come. 🥰",
+    thanks: "Thank you for applying for the Temple Stay. Here are a few things to know before you come. 🥰",
     hours: "🫧 The program runs flexibly anytime between 9 AM and 6 PM.",
     activities: [
       "Park guide (walks · spring water tasting · cave experience · artwork stories, and more)",
       "Meditation & making a wish",
-      "Relaxing like a hermit in the pavilion",
-      "Café tea time",
+      "A Moment of Bliss in the Pavilion",
+      "Café tea-time",
     ],
     teamNote: (
       <>
-        ✨ The Templestay is run <strong className="text-foreground">in teams</strong>, scheduled together with a
+        ✨ The Temple Stay is run <strong className="text-foreground">in teams</strong>, scheduled together with a
         day guide, and <strong className="text-foreground">carpooling is available</strong> from nearby areas (such as
         Daejeon). 😀
       </>
@@ -71,15 +71,14 @@ const messages: Messages<{
     thanks: "感谢你报名寺院寄宿。下面为你介绍几项注意事项。🥰",
     hours: "🫧 项目在上午 9 点至下午 6 点之间自由进行。",
     activities: [
-      "公园导览(散步 · 品尝山泉水 · 洞穴体验 · 作品讲解等)",
+      "公园导览（散步 · 品尝山泉水 · 洞穴体验 · 作品讲解等）",
       "冥想与许愿",
       "凉亭里的神仙时光",
       "咖啡馆下午茶",
     ],
     teamNote: (
       <>
-        ✨ 寺院寄宿以<strong className="text-foreground">团队为单位</strong>,与当日导览员约定时间进行，
-        并为周边地区(大田等)提供<strong className="text-foreground">拼车服务</strong>。😀
+        ✨ 寺院寄宿以<strong className="text-foreground">团队为单位</strong>，与当日导览员约定时间进行，并为周边地区（大田等）提供<strong className="text-foreground">拼车服务</strong>。😀
       </>
     ),
     formNote: "通过下方表单报名后，导览员会直接联系你，安排具体日程和时间。😍",
