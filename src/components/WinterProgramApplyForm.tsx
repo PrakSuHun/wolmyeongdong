@@ -1,275 +1,358 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Check, Home, Minus, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { Field } from "@/components/ui/Field";
 import { useLocale } from "@/lib/i18n/client";
 import type { Messages } from "@/lib/i18n/config";
 
 const messages: Messages<{
-  required: string;
-  privacyRequired: string;
-  failed: string;
-  doneTitle: string;
-  doneBody1: string;
-  doneBody2: string;
   nameLabel: string;
   namePlaceholder: string;
   phoneLabel: string;
-  phoneHelp: string;
+  phoneNote: string;
   headcountLabel: string;
-  headcountHelp: string;
+  headcountNote: string;
+  headcountUnit: string;
   messageLabel: string;
   messagePlaceholder: string;
   optional: string;
-  requiredTag: string;
-  privacyTitle: string;
-  privacyIntro: string;
-  privacyItems: [string, string][];
-  privacyNote: string;
-  privacyAgree: string;
+  required: string;
+  agree: string;
+  agreeDetail: string;
+  agreeNote: string;
+  errName: string;
+  errPhone: string;
+  errAgree: string;
+  errGeneric: string;
   submitting: string;
   submit: string;
+  doneTitle: string;
+  honorific: (name: string) => string;
+  doneBody: string;
+  doneInfo: [string, string][];
+  home: string;
 }> = {
   ko: {
-    required: "성함, 연락처, 참여 인원을 입력해 주세요.",
-    privacyRequired: "개인정보 수집 및 이용에 동의해 주세요.",
-    failed: "신청에 실패했습니다. 잠시 후 다시 시도해 주세요.",
-    doneTitle: "신청이 완료되었습니다!",
-    doneBody1: "남겨주신 연락처로",
-    doneBody2: "프로그램 안내를 보내드릴게요. 감사합니다 😊",
     nameLabel: "신청자 성함",
-    namePlaceholder: "성함",
+    namePlaceholder: "홍길동",
     phoneLabel: "연락처",
-    phoneHelp: "프로그램 안내를 받을 수 있는 연락처를 입력해 주세요.",
+    phoneNote: "프로그램 안내를 받을 수 있는 연락처를 입력해 주세요.",
     headcountLabel: "참여 인원",
-    headcountHelp: "신청자 본인을 포함한 전체 인원을 입력해 주세요.",
+    headcountNote: "신청자 본인을 포함한 전체 인원이에요.",
+    headcountUnit: "명",
     messageLabel: "기타 문의 및 요청사항",
-    messagePlaceholder: "궁금한 점이나 요청사항이 있으면 자유롭게 적어주세요.",
-    optional: "선택",
-    requiredTag: "필수",
-    privacyTitle: "개인정보 수집 및 이용 동의",
-    privacyIntro: "프로그램 신청 접수 및 운영 안내를 위해 개인정보를 수집·이용합니다.",
-    privacyItems: [
-      ["수집 항목", "성함, 연락처, 참여 인원 및 선택 기재사항"],
-      ["이용 목적", "신청 접수, 참가자 확인, 프로그램 관련 안내"],
-      ["보유 기간", "프로그램 종료 후 1년"],
-    ],
-    privacyNote:
-      "※ 개인정보 제공에 동의하지 않을 수 있으나, 필수정보 수집에 동의하지 않을 경우 신청이 제한됩니다.",
-    privacyAgree: "개인정보 수집 및 이용에 동의합니다.",
+    messagePlaceholder: "궁금한 점이나 요청사항을 자유롭게 적어주세요.",
+    optional: "(선택)",
+    required: "[필수]",
+    agree: "개인정보 수집·이용에 동의합니다.",
+    agreeDetail:
+      "수집 항목: 성함, 연락처, 참여 인원 및 선택 기재사항 / 목적: 신청 접수, 참가자 확인, 프로그램 관련 안내 / 보유 기간: 프로그램 종료 후 1년",
+    agreeNote: "※ 동의하지 않을 수 있으나, 필수정보 수집에 동의하지 않으면 신청이 제한됩니다.",
+    errName: "성함을 입력해 주세요.",
+    errPhone: "연락처를 정확히 입력해 주세요.",
+    errAgree: "개인정보 수집·이용에 동의해 주세요.",
+    errGeneric: "신청에 실패했습니다. 잠시 후 다시 시도해 주세요.",
     submitting: "신청 중…",
     submit: "참가 신청하기",
+    doneTitle: "신청 완료!",
+    honorific: (n) => `${n}님, 신청해 주셔서 감사합니다`,
+    doneBody: "남겨주신 연락처로 프로그램 안내를 보내드릴게요.",
+    doneInfo: [
+      ["일시", "2027년 1월 30일(토)"],
+      ["집합", "오후 1시 · 유성온천역 1번 출구"],
+      ["참가비", "15,000원"],
+    ],
+    home: "홈으로",
   },
   en: {
-    required: "Please enter your name, phone number and number of participants.",
-    privacyRequired: "Please agree to the collection and use of personal information.",
-    failed: "Your application couldn't be submitted. Please try again in a moment.",
-    doneTitle: "Your application is complete!",
-    doneBody1: "We'll send program details",
-    doneBody2: "to the number you provided. Thank you 😊",
     nameLabel: "Applicant's name",
-    namePlaceholder: "Name",
-    phoneLabel: "Phone number",
-    phoneHelp: "Enter a number where you can receive program updates.",
-    headcountLabel: "Number of participants",
-    headcountHelp: "Enter the total number of people, including yourself.",
-    messageLabel: "Other questions or requests",
+    namePlaceholder: "Your name",
+    phoneLabel: "Phone",
+    phoneNote: "Enter a number where you can receive program updates.",
+    headcountLabel: "Participants",
+    headcountNote: "Total number of people, including yourself.",
+    headcountUnit: "",
+    messageLabel: "Questions or requests",
     messagePlaceholder: "Feel free to share any questions or requests.",
-    optional: "Optional",
-    requiredTag: "Required",
-    privacyTitle: "Consent to Collection and Use of Personal Information",
-    privacyIntro: "We collect and use personal information to process applications and share program updates.",
-    privacyItems: [
-      ["Items collected", "Name, phone number, number of participants, and optional details"],
-      ["Purpose", "Processing applications, confirming participants, program updates"],
-      ["Retention period", "1 year after the program ends"],
-    ],
-    privacyNote:
-      "※ You may decline to provide personal information, but you won't be able to apply without consenting to the required items.",
-    privacyAgree: "I agree to the collection and use of personal information.",
+    optional: "(Optional)",
+    required: "[Required]",
+    agree: "I agree to the collection and use of my personal information.",
+    agreeDetail:
+      "Items: name, phone, number of participants and optional details / Purpose: processing applications, confirming participants, program updates / Retention: 1 year after the program ends",
+    agreeNote: "※ You may decline, but you can't apply without consenting to the required items.",
+    errName: "Please enter your name.",
+    errPhone: "Please enter a valid phone number.",
+    errAgree: "Please agree to the collection and use of personal information.",
+    errGeneric: "Your application couldn't be submitted. Please try again in a moment.",
     submitting: "Submitting…",
     submit: "Apply Now",
+    doneTitle: "You're in!",
+    honorific: (n) => `Thank you for applying, ${n}`,
+    doneBody: "We'll send program details to the number you provided.",
+    doneInfo: [
+      ["Date", "Sat, January 30, 2027"],
+      ["Meet", "1:00 PM · Yuseong Spa Station, Exit 1"],
+      ["Fee", "15,000 KRW"],
+    ],
+    home: "Home",
   },
   zh: {
-    required: "请填写姓名、联系电话和参加人数。",
-    privacyRequired: "请同意个人信息的收集与使用。",
-    failed: "报名失败，请稍后再试。",
-    doneTitle: "报名成功！",
-    doneBody1: "我们会通过你留下的联系方式",
-    doneBody2: "发送项目相关通知。谢谢 😊",
     nameLabel: "报名人姓名",
     namePlaceholder: "姓名",
     phoneLabel: "联系电话",
-    phoneHelp: "请填写可以接收项目通知的联系电话。",
+    phoneNote: "请填写可以接收项目通知的联系电话。",
     headcountLabel: "参加人数",
-    headcountHelp: "请填写包括报名人本人在内的总人数。",
+    headcountNote: "包括报名人本人在内的总人数。",
+    headcountUnit: "人",
     messageLabel: "其他咨询及要求",
     messagePlaceholder: "如有疑问或要求，请自由填写。",
-    optional: "选填",
-    requiredTag: "必填",
-    privacyTitle: "个人信息收集及使用同意",
-    privacyIntro: "为受理报名及发送运营通知，我们将收集和使用个人信息。",
-    privacyItems: [
-      ["收集项目", "姓名、联系电话、参加人数及选填内容"],
-      ["使用目的", "受理报名、确认参加者、发送项目相关通知"],
-      ["保存期限", "项目结束后 1 年"],
-    ],
-    privacyNote: "※ 你可以拒绝提供个人信息，但若不同意收集必填信息，将无法报名。",
-    privacyAgree: "我同意收集及使用个人信息。",
+    optional: "（选填）",
+    required: "[必选]",
+    agree: "我同意收集和使用个人信息。",
+    agreeDetail:
+      "收集项目：姓名、联系电话、参加人数及选填内容 / 目的：受理报名、确认参加者、发送项目通知 / 保存期限：项目结束后 1 年",
+    agreeNote: "※ 你可以拒绝，但若不同意收集必填信息，将无法报名。",
+    errName: "请填写姓名。",
+    errPhone: "请正确填写联系电话。",
+    errAgree: "请同意收集和使用个人信息。",
+    errGeneric: "报名失败，请稍后再试。",
     submitting: "报名中…",
     submit: "立即报名",
+    doneTitle: "报名成功！",
+    honorific: (n) => `${n}，感谢你的报名`,
+    doneBody: "我们会通过你留下的联系方式发送项目通知。",
+    doneInfo: [
+      ["时间", "2027年1月30日（周六）"],
+      ["集合", "下午 1 点 · 儒城温泉站 1 号出口"],
+      ["参加费", "15,000 韩元"],
+    ],
+    home: "返回首页",
   },
 };
 
-const inputClass =
-  "w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-accent";
+function formatPhone(value: string) {
+  const d = value.replace(/\D/g, "").slice(0, 11);
+  if (d.length < 4) return d;
+  if (d.length < 8) return `${d.slice(0, 3)}-${d.slice(3)}`;
+  return `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}`;
+}
 
-/** 겨울프로그램 참가 신청 폼 — 비로그인도 신청 가능.
+const CONFETTI = [
+  { c: "bg-sky-300", s: "left-[18%] top-1 h-2.5 w-2.5 rotate-12" },
+  { c: "bg-amber-300", s: "left-[10%] top-10 h-2 w-3 -rotate-12" },
+  { c: "bg-rose-300", s: "left-[6%] top-20 h-2.5 w-2.5 rotate-45" },
+  { c: "bg-sky-200", s: "left-[27%] top-6 h-2 w-2 rotate-45" },
+  { c: "bg-indigo-300", s: "left-[15%] top-16 h-2 w-2 rounded-full" },
+  { c: "bg-amber-300", s: "right-[18%] top-1 h-2.5 w-2.5 -rotate-12" },
+  { c: "bg-sky-300", s: "right-[10%] top-10 h-2 w-3 rotate-12" },
+  { c: "bg-rose-300", s: "right-[6%] top-20 h-2.5 w-2.5 rotate-45" },
+  { c: "bg-amber-200", s: "right-[27%] top-6 h-2 w-2 rotate-45" },
+  { c: "bg-indigo-300", s: "right-[15%] top-16 h-2 w-2 rounded-full" },
+];
+
+/** 겨울프로그램 참가 신청 폼 — 비로그인도 신청 가능 (구독 가입 폼과 같은 형식).
  *  저장은 CNUcare event_attendees (register_winter_program RPC)로 들어간다. */
 export function WinterProgramApplyForm({ email }: { email?: string }) {
-  const t = messages[useLocale()];
+  const router = useRouter();
+  const locale = useLocale();
+  const t = messages[locale];
+  // 외국인용 영어 병기(작게)는 한국어 화면에서만 노출한다.
+  const echo = locale === "ko";
   const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [headcount, setHeadcount] = useState(1);
+  const [agreed, setAgreed] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
     const form = new FormData(e.currentTarget);
-    const name = String(form.get("name") || "").trim();
-    const phone = String(form.get("phone") || "").trim();
-    const headcount = Number(form.get("headcount"));
+    const nameVal = String(form.get("name") || "").trim();
     const message = String(form.get("message") || "").trim();
-    const agreed = form.get("privacy") === "on";
 
-    if (!name || !phone || !Number.isInteger(headcount) || headcount < 1) {
-      setError(t.required);
-      return;
-    }
-    if (!agreed) {
-      setError(t.privacyRequired);
-      return;
-    }
+    if (!nameVal) return setError(t.errName);
+    if (phone.replace(/\D/g, "").length < 9) return setError(t.errPhone);
+    if (!agreed) return setError(t.errAgree);
 
     setLoading(true);
     try {
       const supabase = createClient();
       const { error } = await supabase.rpc("register_winter_program", {
-        p_name: name,
+        p_name: nameVal,
         p_phone: phone,
+        p_headcount: headcount,
         p_message: message,
         p_privacy_agreed: agreed,
-        p_headcount: headcount,
         p_member_email: email ?? null,
       });
       if (error) throw error;
+      setName(nameVal);
       setDone(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.failed);
+      setError(err instanceof Error ? err.message : t.errGeneric);
     } finally {
       setLoading(false);
     }
   }
 
+  // 신청 완료 — 헤더·푸터 위를 완전히 덮는 전용 전체화면(fixed inset-0)으로 렌더한다.
   if (done) {
     return (
-      <div className="rounded-3xl border border-accent/30 bg-accent/5 p-10 text-center">
-        <div className="text-5xl">🎉</div>
-        <h2 className="mt-4 text-2xl text-foreground">{t.doneTitle}</h2>
-        <p className="mt-3 leading-relaxed text-muted">
-          {t.doneBody1}
-          <br className="hidden sm:block" />
-          {" "}{t.doneBody2}
-        </p>
+      <div className="fixed inset-0 z-[60] overflow-y-auto overflow-x-hidden bg-gradient-to-b from-sky-50 via-white to-white">
+        <div aria-hidden className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-sky-200/40 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-sky-200/40 blur-3xl" />
+        <div className="flex min-h-full items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+          <div className="relative w-full max-w-lg fade-up rounded-3xl border border-sky-100 bg-white/90 p-6 shadow-xl shadow-sky-900/5 backdrop-blur sm:p-12">
+            <div className="relative mx-auto flex flex-col items-center text-center">
+              {CONFETTI.map((p, i) => (
+                <span key={i} aria-hidden className={`absolute rounded-[2px] ${p.c} ${p.s}`} />
+              ))}
+              <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-sky-600 shadow-lg shadow-sky-500/30 sm:h-24 sm:w-24">
+                <Check strokeWidth={3} className="h-10 w-10 text-white sm:h-12 sm:w-12" />
+              </div>
+              <h1 className="mt-5 text-3xl font-extrabold text-neutral-900 sm:mt-6 sm:text-5xl">{t.doneTitle}</h1>
+              {echo && <p className="mt-1 text-sm font-medium text-neutral-400">Application complete!</p>}
+              <p className="mt-2 text-lg font-bold text-sky-600 sm:text-xl">{t.honorific(name)}</p>
+              <p className="mt-2 text-sm text-neutral-500">{t.doneBody}</p>
+            </div>
+
+            <dl className="mt-7 space-y-2.5 rounded-2xl border border-sky-200 bg-sky-50/60 px-5 py-5 text-sm sm:mt-8">
+              {t.doneInfo.map(([k, v]) => (
+                <div key={k} className="flex gap-3">
+                  <dt className="w-12 shrink-0 font-bold text-neutral-400">{k}</dt>
+                  <dd className="font-bold text-neutral-900">{v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <button
+              onClick={() => {
+                router.push("/");
+                router.refresh();
+              }}
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white py-3.5 text-base font-bold text-neutral-900 transition-colors hover:border-sky-400 hover:text-sky-600 sm:mt-7 sm:py-4"
+            >
+              <Home className="h-5 w-5 text-sky-600" />
+              {t.home}
+              {echo && <span className="text-xs font-normal text-neutral-400">Home</span>}
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <form
-      onSubmit={onSubmit}
-      className="space-y-5 rounded-3xl border border-border bg-surface p-7 sm:p-9"
-    >
-      <label className="block">
-        <span className="mb-2 block text-sm font-medium text-foreground/90">
-          {t.nameLabel} <span className="text-rose-500">*</span>
-        </span>
-        <input name="name" required autoComplete="name" placeholder={t.namePlaceholder} className={inputClass} />
-      </label>
+    <form onSubmit={onSubmit} noValidate className="space-y-4">
+      <Field
+        label={t.nameLabel}
+        en={echo ? "Name" : undefined}
+        name="name"
+        type="text"
+        placeholder={t.namePlaceholder}
+        required
+        autoComplete="name"
+      />
 
-      <label className="block">
-        <span className="mb-2 block text-sm font-medium text-foreground/90">
-          {t.phoneLabel} <span className="text-rose-500">*</span>
-        </span>
-        <input
+      <div>
+        <Field
+          label={t.phoneLabel}
+          en={echo ? "Phone" : undefined}
           name="phone"
-          required
           type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          placeholder="010-0000-0000"
-          className={inputClass}
-        />
-        <span className="mt-2 block text-xs text-muted">{t.phoneHelp}</span>
-      </label>
-
-      <label className="block">
-        <span className="mb-2 block text-sm font-medium text-foreground/90">
-          {t.headcountLabel} <span className="text-rose-500">*</span>
-        </span>
-        <input
-          name="headcount"
-          required
-          type="number"
           inputMode="numeric"
-          min={1}
-          step={1}
-          defaultValue={1}
-          className={inputClass}
+          placeholder="010-1234-5678"
+          required
+          autoComplete="tel"
+          value={phone}
+          onChange={(e) => setPhone(formatPhone(e.target.value))}
         />
-        <span className="mt-2 block text-xs text-muted">{t.headcountHelp}</span>
-      </label>
-
-      <label className="block">
-        <span className="mb-2 block text-sm font-medium text-foreground/90">
-          {t.messageLabel} <span className="text-xs font-normal text-muted">({t.optional})</span>
-        </span>
-        <textarea name="message" rows={4} placeholder={t.messagePlaceholder} className={inputClass} />
-      </label>
-
-      {/* 개인정보 수집 및 이용 동의 */}
-      <div className="rounded-2xl border border-border bg-background p-5">
-        <p className="text-sm font-bold text-foreground">🔒 {t.privacyTitle}</p>
-        <p className="mt-2 text-xs leading-relaxed text-muted">{t.privacyIntro}</p>
-        <dl className="mt-3 space-y-1.5 text-xs leading-relaxed">
-          {t.privacyItems.map(([k, v]) => (
-            <div key={k} className="flex gap-2">
-              <dt className="shrink-0 font-semibold text-foreground/80">· {k}:</dt>
-              <dd className="text-muted">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-3 text-xs leading-relaxed text-muted">{t.privacyNote}</p>
-        <label className="mt-4 flex cursor-pointer items-start gap-2.5">
-          <input name="privacy" type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-accent)]" />
-          <span className="text-sm font-medium text-foreground">
-            {t.privacyAgree} <span className="text-rose-500">({t.requiredTag})</span>
-          </span>
-        </label>
+        <p className="mt-1.5 text-xs text-muted/80">{t.phoneNote}</p>
       </div>
 
+      {/* 참여 인원 — 모바일에서 누르기 쉬운 −/+ 스테퍼 */}
+      <div>
+        <span className="mb-2 flex items-baseline gap-1.5 text-sm font-medium text-foreground/90">
+          {t.headcountLabel}
+          {echo && <span className="text-xs font-normal text-muted/70">Participants</span>}
+        </span>
+        <div className="flex items-center rounded-xl border border-border bg-surface">
+          <button
+            type="button"
+            aria-label="-1"
+            onClick={() => setHeadcount((n) => Math.max(1, n - 1))}
+            disabled={headcount <= 1}
+            className="flex h-12 w-14 items-center justify-center text-foreground transition-colors disabled:text-muted/40"
+          >
+            <Minus className="h-5 w-5" />
+          </button>
+          <span className="flex-1 text-center text-lg font-bold text-foreground">
+            {headcount}
+            {t.headcountUnit}
+          </span>
+          <button
+            type="button"
+            aria-label="+1"
+            onClick={() => setHeadcount((n) => Math.min(50, n + 1))}
+            className="flex h-12 w-14 items-center justify-center text-foreground"
+          >
+            <Plus className="h-5 w-5" />
+          </button>
+        </div>
+        <p className="mt-1.5 text-xs text-muted/80">{t.headcountNote}</p>
+      </div>
+
+      <label className="block">
+        <span className="mb-2 flex items-baseline gap-1.5 text-sm font-medium text-foreground/90">
+          {t.messageLabel}
+          <span className="text-xs font-normal text-muted/70">{t.optional}</span>
+        </span>
+        <textarea
+          name="message"
+          rows={3}
+          placeholder={t.messagePlaceholder}
+          className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-accent"
+        />
+      </label>
+
+      {/* 개인정보 수집·이용 동의 (필수) */}
+      <label className="flex items-start gap-3 rounded-xl border border-border bg-surface px-4 py-3.5 text-sm">
+        <input
+          type="checkbox"
+          name="privacy_agree"
+          checked={agreed}
+          onChange={(e) => setAgreed(e.target.checked)}
+          className="mt-0.5 h-5 w-5 shrink-0 accent-accent"
+        />
+        <span className="text-muted">
+          <span className="font-semibold text-foreground">{t.required}</span> {t.agree}
+          {echo && (
+            <span className="text-xs font-normal text-muted/70"> (I agree to the collection and use of my personal information.)</span>
+          )}
+          <span className="mt-0.5 block text-xs text-muted/80">{t.agreeDetail}</span>
+          <span className="mt-0.5 block text-xs text-muted/80">{t.agreeNote}</span>
+        </span>
+      </label>
+
       {error && (
-        <p className="rounded-lg bg-rose-500/10 px-4 py-3 text-sm text-rose-600">
+        <p className="rounded-lg bg-red-500/15 px-4 py-3 text-sm text-red-600">
           {error}
         </p>
       )}
 
       <button
         type="submit"
-        disabled={loading}
-        className="w-full rounded-full bg-accent py-3.5 font-bold text-on-dark transition-colors hover:bg-accent-strong disabled:opacity-60"
+        disabled={loading || !agreed}
+        className="w-full rounded-full bg-accent py-3.5 font-bold text-on-dark transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? t.submitting : t.submit}
+        {!loading && echo && <span className="ml-1.5 text-xs font-normal opacity-70">Apply</span>}
       </button>
     </form>
   );

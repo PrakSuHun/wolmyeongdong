@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { WinterProgramApplyForm } from "@/components/WinterProgramApplyForm";
+import { WinterApplyBar } from "@/components/WinterApplyBar";
 import { getLocale } from "@/lib/i18n/server";
 import type { Messages } from "@/lib/i18n/config";
 
@@ -118,79 +119,67 @@ export default async function WinterProgramApplyPage() {
 
   return (
     <>
-      {/* 상단 훅킹 영상 */}
-      <section className="bg-surface pt-28 pb-10 sm:pt-32 sm:pb-14">
-        <div className="container-x">
-          <div className="mx-auto max-w-sm overflow-hidden rounded-3xl bg-black shadow-xl shadow-black/10">
-            <video
-              src={VIDEO}
-              poster={POSTER}
-              aria-label={t.coverAlt}
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls
-              preload="metadata"
-              className="aspect-[9/16] w-full object-cover"
-            />
-          </div>
+      {/* 상단 훅킹 영상 — 모바일은 화면 꽉 차게, 데스크톱은 가운데 세로 카드 */}
+      <section className="bg-black pt-20 sm:bg-surface sm:pt-28 sm:pb-14">
+        <div className="mx-auto w-full sm:max-w-sm sm:overflow-hidden sm:rounded-3xl sm:shadow-xl sm:shadow-black/10">
+          <video
+            src={VIDEO}
+            poster={POSTER}
+            aria-label={t.coverAlt}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            className="block aspect-[9/16] max-h-[calc(100svh-5rem)] w-full bg-black object-cover sm:max-h-none"
+          />
         </div>
       </section>
 
       {/* 행사 소개 */}
-      <section className="pt-14 sm:pt-20">
-        <div className="container-x max-w-3xl">
-          <h1 className="text-center text-3xl leading-snug text-foreground sm:text-4xl">{t.title}</h1>
-          <div className="mt-8 space-y-3 text-center leading-relaxed text-muted">
+      <section className="pt-10 sm:pt-16">
+        <div className="container-x max-w-md">
+          <h1 className="text-center text-[1.75rem] leading-snug text-foreground sm:text-4xl">{t.title}</h1>
+          <div className="mt-5 space-y-2 text-center text-[15px] leading-relaxed text-muted">
             {t.intro.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
 
-          <div className="mt-10 rounded-3xl border border-border bg-surface p-7 sm:p-9">
-            <p className="text-lg font-extrabold text-foreground">{t.programTitle}</p>
-            <ul className="mt-4 space-y-2.5">
-              {t.program.map((item) => (
-                <li key={item} className="leading-relaxed text-foreground">
-                  {item}
-                </li>
-              ))}
-            </ul>
+          <h2 className="mt-10 text-lg font-extrabold text-foreground">{t.programTitle}</h2>
+          <ul className="mt-3 divide-y divide-border rounded-2xl border border-border bg-surface">
+            {t.program.map((item) => (
+              <li key={item} className="px-4 py-3.5 text-[15px] font-medium text-foreground">
+                {item}
+              </li>
+            ))}
+          </ul>
 
-            <dl className="mt-6 grid gap-3 rounded-2xl border border-border bg-background p-5 sm:grid-cols-2">
-              {t.info.map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-sm font-bold text-muted">{k}</dt>
-                  <dd className="mt-0.5 font-bold text-foreground">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <dl className="mt-4 grid grid-cols-2 gap-2.5">
+            {t.info.map(([k, v]) => (
+              <div key={k} className="rounded-2xl border border-border bg-surface px-4 py-3.5">
+                <dt className="text-xs font-bold text-muted">{k}</dt>
+                <dd className="mt-1 text-[15px] font-bold leading-snug text-foreground">{v}</dd>
+              </div>
+            ))}
+          </dl>
 
-          <p className="mt-8 text-center leading-relaxed text-muted">{t.outro}</p>
-
-          <div className="mt-8 text-center">
-            <a
-              href="#apply"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 font-bold text-on-dark transition-colors hover:bg-accent-strong"
-            >
-              {t.applyCta}
-            </a>
-          </div>
+          <p className="mt-8 text-center text-[15px] leading-relaxed text-muted">{t.outro}</p>
         </div>
       </section>
 
       {/* 신청 폼 */}
-      <section id="apply" className="scroll-mt-24 py-14 sm:py-20">
-        <div className="container-x max-w-3xl">
-          <p className="eyebrow mb-3">Apply</p>
-          <h2 className="text-2xl text-foreground sm:text-3xl">{t.formTitle}</h2>
+      <section id="apply" className="scroll-mt-20 pt-12 pb-28 sm:pt-16 sm:pb-24">
+        <div className="container-x max-w-md">
+          <h2 className="text-3xl text-foreground">{t.formTitle}</h2>
           <div className="mt-6">
             <WinterProgramApplyForm email={user?.email} />
           </div>
         </div>
       </section>
+
+      <WinterApplyBar label={t.applyCta} />
     </>
   );
 }
