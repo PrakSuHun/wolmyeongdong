@@ -21,15 +21,12 @@ const messages: Messages<{
   eyebrow: string;
   title: [string, string];
   intro: string;
-  programEyebrow: string;
   programTitle: string;
   program: { title: string; desc: string }[];
-  ticketEyebrow: string;
   ticketYear: string;
   ticketDate: string;
   ticketDay: string;
   ticketRows: [string, string][];
-  outro: string;
   applyCta: string;
   formTitle: string;
 }> = {
@@ -40,7 +37,6 @@ const messages: Messages<{
     eyebrow: "Winter Program 2027",
     title: ["네이처스테이와 함께하는", "겨울 동화 여행"],
     intro: "새하얀 설경 속에서 동심으로 돌아갈 수 있는 특별한 겨울 프로그램을 준비했습니다.",
-    programEyebrow: "Program",
     programTitle: "이렇게 놀아요",
     program: [
       { title: "눈썰매", desc: "하얀 언덕을 신나게 미끄러지기" },
@@ -48,7 +44,6 @@ const messages: Messages<{
       { title: "웰컴키트", desc: "참가자 전원에게 드리는 선물" },
       { title: "겨울 간식", desc: "군밤·군고구마·마시멜로" },
     ],
-    ticketEyebrow: "Schedule",
     ticketYear: "2027",
     ticketDate: "1.30",
     ticketDay: "토요일",
@@ -57,7 +52,6 @@ const messages: Messages<{
       ["출발", "유성온천역 1번 출구"],
       ["참가비", "15,000원"],
     ],
-    outro: "하얀 설경 속 신나는 겨울 놀이와 따뜻한 간식, 올겨울 새로운 추억을 쌓아보세요.",
     applyCta: "참가 신청하기",
     formTitle: "참가 신청서",
   },
@@ -68,7 +62,6 @@ const messages: Messages<{
     eyebrow: "Winter Program 2027",
     title: ["A Winter Fairytale Trip", "with Nature Stay"],
     intro: "We've prepared a special winter program where you can feel like a kid again in a snow-white landscape.",
-    programEyebrow: "Program",
     programTitle: "What we'll do",
     program: [
       { title: "Snow sledding", desc: "Slide down snowy white hills" },
@@ -76,7 +69,6 @@ const messages: Messages<{
       { title: "Welcome kit", desc: "A gift for every participant" },
       { title: "Winter snacks", desc: "Chestnuts · sweet potatoes · marshmallows" },
     ],
-    ticketEyebrow: "Schedule",
     ticketYear: "2027",
     ticketDate: "1.30",
     ticketDay: "Saturday",
@@ -85,7 +77,6 @@ const messages: Messages<{
       ["Departure", "Yuseong Spa Station, Exit 1"],
       ["Fee", "15,000 KRW"],
     ],
-    outro: "Fun winter games in the snow and warm snacks — make new memories this winter.",
     applyCta: "Apply Now",
     formTitle: "Application Form",
   },
@@ -96,7 +87,6 @@ const messages: Messages<{
     eyebrow: "Winter Program 2027",
     title: ["与 Nature Stay 一起的", "冬日童话之旅"],
     intro: "我们准备了特别的冬季项目，让你在白雪皑皑的风景中重拾童心。",
-    programEyebrow: "Program",
     programTitle: "活动内容",
     program: [
       { title: "雪橇", desc: "在白雪山坡上尽情滑行" },
@@ -104,7 +94,6 @@ const messages: Messages<{
       { title: "欢迎礼包", desc: "每位参加者都有礼物" },
       { title: "冬季小吃", desc: "烤栗子 · 烤红薯 · 棉花糖" },
     ],
-    ticketEyebrow: "Schedule",
     ticketYear: "2027",
     ticketDate: "1.30",
     ticketDay: "周六",
@@ -113,7 +102,6 @@ const messages: Messages<{
       ["出发", "儒城温泉站 1 号出口"],
       ["参加费", "15,000 韩元"],
     ],
-    outro: "在白雪中尽情玩耍，分享温暖的小吃，今年冬天留下新的回忆吧。",
     applyCta: "立即报名",
     formTitle: "报名表",
   },
@@ -153,84 +141,74 @@ export default async function WinterProgramApplyPage() {
         </div>
       </section>
 
-      {/* 행사 소개 */}
-      <section className="pt-12 sm:pt-16">
-        <div className="container-x max-w-md text-center">
-          <p className="eyebrow">{t.eyebrow}</p>
-          <h1 className="mt-3 text-[2rem] leading-tight text-foreground sm:text-4xl">
-            {t.title[0]}
-            <br />
-            <span className="text-sky-600">{t.title[1]}</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-xs text-[15px] leading-relaxed text-muted">{t.intro}</p>
-        </div>
-      </section>
-
-      {/* 프로그램 — 아이콘 타일 2×2 */}
-      <section className="pt-12">
+      {/* 행사 소개 + 프로그램 + 일정 — 모바일 한 화면에 들어오도록 압축 */}
+      <section className="pt-8 sm:pt-14">
         <div className="container-x max-w-md">
-          <p className="eyebrow">{t.programEyebrow}</p>
-          <h2 className="mt-2 text-2xl text-foreground">{t.programTitle}</h2>
-          <ul className="mt-5 grid grid-cols-2 gap-3">
+          <div className="text-center">
+            <p className="eyebrow">{t.eyebrow}</p>
+            <h1 className="mt-2 text-[1.7rem] leading-tight text-foreground sm:text-4xl">
+              {t.title[0]}
+              <br />
+              <span className="text-sky-600">{t.title[1]}</span>
+            </h1>
+            <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted">{t.intro}</p>
+          </div>
+
+          {/* 프로그램 — 아이콘 + 제목 한 줄짜리 2×2 */}
+          <h2 className="mt-7 text-base font-extrabold text-foreground">{t.programTitle}</h2>
+          <ul className="mt-2.5 grid grid-cols-2 gap-2">
             {t.program.map((item, i) => {
               const Icon = PROGRAM_ICONS[i];
               return (
                 <li
                   key={item.title}
-                  className="rounded-3xl bg-gradient-to-b from-sky-50 to-white p-4 ring-1 ring-sky-100"
+                  className="flex items-center gap-2.5 rounded-2xl bg-sky-50 px-3 py-2.5 ring-1 ring-sky-100"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-sky-600 shadow-sm shadow-sky-900/5 ring-1 ring-sky-100">
-                    <Icon className="h-5 w-5" strokeWidth={2.2} />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-sky-600 ring-1 ring-sky-100">
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={2.2} />
                   </span>
-                  <p className="mt-4 text-base font-extrabold text-neutral-900">{item.title}</p>
-                  <p className="mt-1 text-[13px] leading-snug text-neutral-500">{item.desc}</p>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-extrabold leading-tight text-neutral-900">{item.title}</span>
+                    <span className="mt-0.5 block text-[11px] leading-tight text-neutral-500">{item.desc}</span>
+                  </span>
                 </li>
               );
             })}
           </ul>
-        </div>
-      </section>
 
-      {/* 일정 — 티켓 카드 */}
-      <section className="pt-10">
-        <div className="container-x max-w-md">
-          <p className="eyebrow">{t.ticketEyebrow}</p>
-          <div className="relative mt-4 overflow-hidden rounded-3xl bg-neutral-950 text-white shadow-xl shadow-black/15">
-            <div className="flex items-end justify-between px-6 pt-6 pb-5">
-              <div>
-                <p className="text-xs font-bold tracking-[0.2em] text-sky-300">{t.ticketYear}</p>
-                <p className="mt-1 text-5xl font-extrabold leading-none tracking-tight">{t.ticketDate}</p>
-              </div>
-              <p className="rounded-full bg-white/10 px-3 py-1 text-sm font-bold text-white/90">{t.ticketDay}</p>
+          {/* 일정 — 가로형 티켓 (왼쪽 날짜 | 오른쪽 집합·출발·참가비) */}
+          <div className="relative mt-3 flex overflow-hidden rounded-2xl bg-neutral-950 text-white shadow-lg shadow-black/15">
+            <div className="flex w-[6.5rem] shrink-0 flex-col items-center justify-center py-4">
+              <p className="text-[11px] font-bold tracking-[0.2em] text-sky-300">{t.ticketYear}</p>
+              <p className="mt-0.5 text-4xl font-extrabold leading-none tracking-tight">{t.ticketDate}</p>
+              <p className="mt-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold text-white/90">{t.ticketDay}</p>
             </div>
 
             {/* 티켓 절취선 */}
-            <div className="relative flex items-center">
-              <span aria-hidden className="absolute -left-3 h-6 w-6 rounded-full bg-background" />
-              <span aria-hidden className="mx-5 w-full border-t-2 border-dashed border-white/15" />
-              <span aria-hidden className="absolute -right-3 h-6 w-6 rounded-full bg-background" />
+            <div className="relative">
+              <span aria-hidden className="absolute -top-2.5 -left-2.5 h-5 w-5 rounded-full bg-background" />
+              <span aria-hidden className="block h-full border-l-2 border-dashed border-white/15" />
+              <span aria-hidden className="absolute -bottom-2.5 -left-2.5 h-5 w-5 rounded-full bg-background" />
             </div>
 
-            <dl className="space-y-3.5 px-6 pt-5 pb-6">
+            <dl className="flex min-w-0 flex-1 flex-col justify-center gap-2 py-4 pr-4 pl-4">
               {t.ticketRows.map(([k, v], i) => {
                 const Icon = TICKET_ICONS[i];
                 return (
-                  <div key={k} className="flex items-center gap-3">
-                    <Icon className="h-4 w-4 shrink-0 text-sky-300" />
-                    <dt className="w-14 shrink-0 text-sm text-white/50">{k}</dt>
-                    <dd className="text-[15px] font-bold">{v}</dd>
+                  <div key={k} className="flex items-center gap-2">
+                    <Icon className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+                    <dt className="w-10 shrink-0 text-xs text-white/50">{k}</dt>
+                    <dd className="min-w-0 text-sm font-bold leading-tight">{v}</dd>
                   </div>
                 );
               })}
             </dl>
           </div>
-
-          <p className="mt-8 text-center text-[15px] leading-relaxed text-muted">{t.outro}</p>
         </div>
       </section>
 
       {/* 신청 폼 */}
-      <section id="apply" className="scroll-mt-20 pt-14 pb-28 sm:pt-16 sm:pb-24">
+      <section id="apply" className="scroll-mt-20 pt-12 pb-28 sm:pt-16 sm:pb-24">
         <div className="container-x max-w-md">
           <h2 className="text-3xl text-foreground">{t.formTitle}</h2>
           <div className="mt-6">

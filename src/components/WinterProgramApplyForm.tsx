@@ -16,6 +16,10 @@ const messages: Messages<{
   headcountLabel: string;
   headcountNote: string;
   headcountUnit: string;
+  companion: (n: number) => string;
+  companionNote: string;
+  companionNamePlaceholder: string;
+  errCompanion: string;
   messageLabel: string;
   messagePlaceholder: string;
   optional: string;
@@ -43,13 +47,17 @@ const messages: Messages<{
     headcountLabel: "참여 인원",
     headcountNote: "신청자 본인을 포함한 전체 인원이에요.",
     headcountUnit: "명",
+    companion: (n) => `참여자 ${n}`,
+    companionNote: "함께 오시는 분의 성함과 연락처를 입력해 주세요.",
+    companionNamePlaceholder: "성함",
+    errCompanion: "함께 오시는 분의 성함과 연락처를 모두 입력해 주세요.",
     messageLabel: "기타 문의 및 요청사항",
     messagePlaceholder: "궁금한 점이나 요청사항을 자유롭게 적어주세요.",
     optional: "(선택)",
     required: "[필수]",
     agree: "개인정보 수집·이용에 동의합니다.",
     agreeDetail:
-      "수집 항목: 성함, 연락처, 참여 인원 및 선택 기재사항 / 목적: 신청 접수, 참가자 확인, 프로그램 관련 안내 / 보유 기간: 프로그램 종료 후 1년",
+      "수집 항목: 신청자 및 동반 참여자의 성함·연락처, 참여 인원 및 선택 기재사항 / 목적: 신청 접수, 참가자 확인, 프로그램 관련 안내 / 보유 기간: 프로그램 종료 후 1년",
     agreeNote: "※ 동의하지 않을 수 있으나, 필수정보 수집에 동의하지 않으면 신청이 제한됩니다.",
     errName: "성함을 입력해 주세요.",
     errPhone: "연락처를 정확히 입력해 주세요.",
@@ -75,13 +83,17 @@ const messages: Messages<{
     headcountLabel: "Participants",
     headcountNote: "Total number of people, including yourself.",
     headcountUnit: "",
+    companion: (n) => `Participant ${n}`,
+    companionNote: "Enter the name and phone number of each person joining you.",
+    companionNamePlaceholder: "Name",
+    errCompanion: "Please enter the name and phone number of everyone joining you.",
     messageLabel: "Questions or requests",
     messagePlaceholder: "Feel free to share any questions or requests.",
     optional: "(Optional)",
     required: "[Required]",
     agree: "I agree to the collection and use of my personal information.",
     agreeDetail:
-      "Items: name, phone, number of participants and optional details / Purpose: processing applications, confirming participants, program updates / Retention: 1 year after the program ends",
+      "Items: names and phone numbers of the applicant and companions, number of participants and optional details / Purpose: processing applications, confirming participants, program updates / Retention: 1 year after the program ends",
     agreeNote: "※ You may decline, but you can't apply without consenting to the required items.",
     errName: "Please enter your name.",
     errPhone: "Please enter a valid phone number.",
@@ -107,13 +119,17 @@ const messages: Messages<{
     headcountLabel: "参加人数",
     headcountNote: "包括报名人本人在内的总人数。",
     headcountUnit: "人",
+    companion: (n) => `参加者 ${n}`,
+    companionNote: "请填写同行人员的姓名和联系电话。",
+    companionNamePlaceholder: "姓名",
+    errCompanion: "请填写所有同行人员的姓名和联系电话。",
     messageLabel: "其他咨询及要求",
     messagePlaceholder: "如有疑问或要求，请自由填写。",
     optional: "（选填）",
     required: "[必选]",
     agree: "我同意收集和使用个人信息。",
     agreeDetail:
-      "收集项目：姓名、联系电话、参加人数及选填内容 / 目的：受理报名、确认参加者、发送项目通知 / 保存期限：项目结束后 1 年",
+      "收集项目：报名人及同行人员的姓名和联系电话、参加人数及选填内容 / 目的：受理报名、确认参加者、发送项目通知 / 保存期限：项目结束后 1 年",
     agreeNote: "※ 你可以拒绝，但若不同意收集必填信息，将无法报名。",
     errName: "请填写姓名。",
     errPhone: "请正确填写联系电话。",
@@ -167,6 +183,22 @@ export function WinterProgramApplyForm({ email }: { email?: string }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [headcount, setHeadcount] = useState(1);
+  // 동반 참여자 (= 참여 인원 - 본인). 인원을 줄였다 늘려도 입력값이 남도록 배열 길이만 맞춘다.
+  const [companions, setCompanions] = useState<{ name: string; phone: string }[]>([]);
+
+  function changeHeadcount(next: number) {
+    const n = Math.min(50, Math.max(1, next));
+    setHeadcount(n);
+    setCompanions((prev) =>
+      prev.length >= n - 1
+        ? prev.slice(0, n - 1)
+        : [...prev, ...Array.from({ length: n - 1 - prev.length }, () => ({ name: "", phone: "" }))],
+    );
+  }
+
+  function updateCompanion(i: number, patch: Partial<{ name: string; phone: string }>) {
+    setCompanions((prev) => prev.map((c, j) => (j === i ? { ...c, ...patch } : c)));
+  }
   const [agreed, setAgreed] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -178,6 +210,8 @@ export function WinterProgramApplyForm({ email }: { email?: string }) {
 
     if (!nameVal) return setError(t.errName);
     if (phone.replace(/\D/g, "").length < 9) return setError(t.errPhone);
+    if (companions.some((c) => !c.name.trim() || c.phone.replace(/\D/g, "").length < 9))
+      return setError(t.errCompanion);
     if (!agreed) return setError(t.errAgree);
 
     setLoading(true);
@@ -187,6 +221,7 @@ export function WinterProgramApplyForm({ email }: { email?: string }) {
         p_name: nameVal,
         p_phone: phone,
         p_headcount: headcount,
+        p_companions: companions.map((c) => ({ name: c.name.trim(), phone: c.phone })),
         p_message: message,
         p_privacy_agreed: agreed,
         p_member_email: email ?? null,
@@ -286,7 +321,7 @@ export function WinterProgramApplyForm({ email }: { email?: string }) {
           <button
             type="button"
             aria-label="-1"
-            onClick={() => setHeadcount((n) => Math.max(1, n - 1))}
+            onClick={() => changeHeadcount(headcount - 1)}
             disabled={headcount <= 1}
             className="flex h-12 w-14 items-center justify-center text-foreground transition-colors disabled:text-muted/40"
           >
@@ -299,13 +334,46 @@ export function WinterProgramApplyForm({ email }: { email?: string }) {
           <button
             type="button"
             aria-label="+1"
-            onClick={() => setHeadcount((n) => Math.min(50, n + 1))}
+            onClick={() => changeHeadcount(headcount + 1)}
             className="flex h-12 w-14 items-center justify-center text-foreground"
           >
             <Plus className="h-5 w-5" />
           </button>
         </div>
         <p className="mt-1.5 text-xs text-muted/80">{t.headcountNote}</p>
+
+        {/* 동반 참여자 — 인원이 2명 이상이면 본인 제외 인원만큼 성함·연락처 입력 */}
+        {companions.length > 0 && (
+          <div className="mt-3 space-y-3">
+            <p className="text-xs font-medium text-foreground/80">{t.companionNote}</p>
+            {companions.map((c, i) => (
+              <div key={i} className="rounded-xl border border-border bg-surface/60 p-3.5">
+                <p className="mb-2.5 text-sm font-bold text-foreground">{t.companion(i + 2)}</p>
+                <div className="space-y-2">
+                  <input
+                    aria-label={`${t.companion(i + 2)} ${t.nameLabel}`}
+                    type="text"
+                    autoComplete="off"
+                    placeholder={t.companionNamePlaceholder}
+                    value={c.name}
+                    onChange={(e) => updateCompanion(i, { name: e.target.value })}
+                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-accent"
+                  />
+                  <input
+                    aria-label={`${t.companion(i + 2)} ${t.phoneLabel}`}
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    placeholder="010-1234-5678"
+                    value={c.phone}
+                    onChange={(e) => updateCompanion(i, { phone: formatPhone(e.target.value) })}
+                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-accent"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <label className="block">
