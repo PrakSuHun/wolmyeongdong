@@ -1,4 +1,4 @@
-import { BusFront, Clock, Flame, Gift, MountainSnow, Snowflake, Wallet } from "lucide-react";
+import { BusFront, Clock, Flame, Gift, Snowflake, Sparkles, TreePine, Wallet } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { WinterProgramApplyForm } from "@/components/WinterProgramApplyForm";
 import { WinterApplyBar } from "@/components/WinterApplyBar";
@@ -9,8 +9,9 @@ import type { Messages } from "@/lib/i18n/config";
 const VIDEO = "/winter-program.mp4";
 const POSTER = "/winter-program-poster.jpg";
 
-// 프로그램 4종 아이콘 (순서 = messages.program 순서)
-const PROGRAM_ICONS = [MountainSnow, Snowflake, Gift, Flame];
+// 프로그램 4종 일러스트(포스터와 같은 그림체, GPT 생성) + 라벨 아이콘 (순서 = messages.program 순서)
+const PROGRAM_IMAGES = ["/winter-sled.jpg", "/winter-icesled.jpg", "/winter-kit.jpg", "/winter-snack.jpg"];
+const PROGRAM_ICONS = [Sparkles, Snowflake, Gift, Flame];
 // 일정 티켓 행 아이콘 (순서 = messages.ticketRows 순서)
 const TICKET_ICONS = [Clock, BusFront, Wallet];
 
@@ -20,9 +21,8 @@ const messages: Messages<{
   coverAlt: string;
   eyebrow: string;
   title: [string, string];
-  intro: string;
-  programTitle: string;
-  program: { title: string; desc: string }[];
+  ribbon: string;
+  program: { title: string; alt: string }[];
   ticketYear: string;
   ticketDate: string;
   ticketDay: string;
@@ -34,15 +34,14 @@ const messages: Messages<{
     metaTitle: "겨울 동화 여행 — 네이처 스테이",
     metaDescription: "새하얀 설경 속 눈썰매·얼음썰매와 따뜻한 겨울 간식. 2027년 1월 30일(토), 네이처스테이 겨울 프로그램.",
     coverAlt: "눈 덮인 네이처 스테이의 겨울",
-    eyebrow: "Winter Program 2027",
-    title: ["네이처스테이와 함께하는", "겨울 동화 여행"],
-    intro: "새하얀 설경 속에서 동심으로 돌아갈 수 있는 특별한 겨울 프로그램을 준비했습니다.",
-    programTitle: "이렇게 놀아요",
+    eyebrow: "2027 Winter",
+    title: ["네이처스테이", "겨울 프로그램"],
+    ribbon: "설경과 함께하는 겨울추억 쌓기",
     program: [
-      { title: "눈썰매", desc: "하얀 언덕을 신나게 미끄러지기" },
-      { title: "전통 얼음썰매", desc: "꽁꽁 언 호수 위를 씽씽" },
-      { title: "웰컴키트", desc: "참가자 전원에게 드리는 선물" },
-      { title: "겨울 간식", desc: "군밤·군고구마·마시멜로" },
+      { title: "썰매타기", alt: "눈 덮인 언덕에서 썰매를 타는 토끼" },
+      { title: "얼음썰매타기", alt: "얼음 호수 위에서 전통 얼음썰매를 타는 펭귄" },
+      { title: "웰컴키트 제공", alt: "파우치·머그컵·담요로 구성된 웰컴키트" },
+      { title: "겨울 간식 제공", alt: "군밤·군고구마·마시멜로·코코아" },
     ],
     ticketYear: "2027",
     ticketDate: "1.30",
@@ -59,15 +58,14 @@ const messages: Messages<{
     metaTitle: "A Winter Fairytale Trip — Nature Stay",
     metaDescription: "Snow sledding, ice sledding and warm winter snacks in a snowy landscape. Saturday, January 30, 2027 at Nature Stay.",
     coverAlt: "Nature Stay covered in winter snow",
-    eyebrow: "Winter Program 2027",
-    title: ["A Winter Fairytale Trip", "with Nature Stay"],
-    intro: "We've prepared a special winter program where you can feel like a kid again in a snow-white landscape.",
-    programTitle: "What we'll do",
+    eyebrow: "2027 Winter",
+    title: ["Nature Stay", "Winter Program"],
+    ribbon: "Make winter memories in the snow",
     program: [
-      { title: "Snow sledding", desc: "Slide down snowy white hills" },
-      { title: "Ice sledding", desc: "Traditional sleds on the frozen lake" },
-      { title: "Welcome kit", desc: "A gift for every participant" },
-      { title: "Winter snacks", desc: "Chestnuts · sweet potatoes · marshmallows" },
+      { title: "Snow sledding", alt: "A bunny sledding down a snowy hill" },
+      { title: "Ice sledding", alt: "A penguin on a traditional ice sled on a frozen lake" },
+      { title: "Welcome kit", alt: "Welcome kit with a pouch, mug and blanket" },
+      { title: "Winter snacks", alt: "Roasted chestnuts, sweet potato, marshmallows and cocoa" },
     ],
     ticketYear: "2027",
     ticketDate: "1.30",
@@ -84,15 +82,14 @@ const messages: Messages<{
     metaTitle: "冬日童话之旅 — Nature Stay",
     metaDescription: "在白雪皑皑的风景中体验雪橇、冰橇和温暖的冬季小吃。2027年1月30日（周六），Nature Stay 冬季项目。",
     coverAlt: "白雪覆盖的 Nature Stay 冬景",
-    eyebrow: "Winter Program 2027",
-    title: ["与 Nature Stay 一起的", "冬日童话之旅"],
-    intro: "我们准备了特别的冬季项目，让你在白雪皑皑的风景中重拾童心。",
-    programTitle: "活动内容",
+    eyebrow: "2027 Winter",
+    title: ["Nature Stay", "冬季项目"],
+    ribbon: "在雪景中留下冬日回忆",
     program: [
-      { title: "雪橇", desc: "在白雪山坡上尽情滑行" },
-      { title: "传统冰橇", desc: "在冰冻的湖面上飞驰" },
-      { title: "欢迎礼包", desc: "每位参加者都有礼物" },
-      { title: "冬季小吃", desc: "烤栗子 · 烤红薯 · 棉花糖" },
+      { title: "雪橇", alt: "在雪坡上滑雪橇的小兔子" },
+      { title: "冰橇", alt: "在冰湖上坐传统冰橇的企鹅" },
+      { title: "欢迎礼包", alt: "布袋、马克杯和毛毯组成的欢迎礼包" },
+      { title: "冬季小吃", alt: "烤栗子、烤红薯、棉花糖和热可可" },
     ],
     ticketYear: "2027",
     ticketDate: "1.30",
@@ -141,53 +138,56 @@ export default async function WinterProgramApplyPage() {
         </div>
       </section>
 
-      {/* 행사 소개 + 프로그램 + 일정 — 모바일 한 화면에 들어오도록 압축 */}
-      <section className="pt-8 sm:pt-14">
-        <div className="container-x max-w-md">
+      {/* 프로그램 안내 — 카톡 포스터와 같은 톤(파스텔 설경 + 초록·갈색 타이틀 + 크림 라벨), 모바일 한 화면 */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#e4e5f7] via-[#f1edf7] to-background pt-8 pb-4 sm:pt-14">
+        <Snowflake aria-hidden className="absolute left-4 top-6 h-7 w-7 text-white" strokeWidth={1.5} />
+        <Snowflake aria-hidden className="absolute right-6 top-20 h-5 w-5 text-white" strokeWidth={1.5} />
+        <Snowflake aria-hidden className="absolute right-14 top-4 h-3.5 w-3.5 text-white/80" strokeWidth={1.5} />
+
+        <div className="container-x relative max-w-md">
           <div className="text-center">
-            <p className="eyebrow">{t.eyebrow}</p>
-            <h1 className="mt-2 text-[1.7rem] leading-tight text-foreground sm:text-4xl">
-              {t.title[0]}
+            <p className="text-xs font-extrabold tracking-[0.2em] text-[#2f6b35]">{t.eyebrow.toUpperCase()}</p>
+            <h1 className="mt-1.5 text-[2.1rem] font-black leading-[1.15] tracking-tight sm:text-5xl">
+              <span className="text-[#2f6b35]">{t.title[0]}</span>
               <br />
-              <span className="text-sky-600">{t.title[1]}</span>
+              <span className="text-[#6e3b1e]">{t.title[1]}</span>
             </h1>
-            <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-muted">{t.intro}</p>
+            <p className="mx-auto mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#f6e9d4] px-4 py-1.5 text-sm font-bold text-[#6e3b1e] shadow-sm shadow-[#6e3b1e]/10">
+              <TreePine aria-hidden className="h-4 w-4 text-[#2f6b35]" />
+              {t.ribbon}
+              <TreePine aria-hidden className="h-4 w-4 text-[#2f6b35]" />
+            </p>
           </div>
 
-          {/* 프로그램 — 아이콘 + 제목 한 줄짜리 2×2 */}
-          <h2 className="mt-7 text-base font-extrabold text-foreground">{t.programTitle}</h2>
-          <ul className="mt-2.5 grid grid-cols-2 gap-2">
+          {/* 프로그램 — 일러스트 2×2 + 크림 라벨 */}
+          <ul className="mt-6 grid grid-cols-2 gap-2.5">
             {t.program.map((item, i) => {
               const Icon = PROGRAM_ICONS[i];
               return (
-                <li
-                  key={item.title}
-                  className="flex items-center gap-2.5 rounded-2xl bg-sky-50 px-3 py-2.5 ring-1 ring-sky-100"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-sky-600 ring-1 ring-sky-100">
-                    <Icon className="h-[18px] w-[18px]" strokeWidth={2.2} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-extrabold leading-tight text-neutral-900">{item.title}</span>
-                    <span className="mt-0.5 block text-[11px] leading-tight text-neutral-500">{item.desc}</span>
+                <li key={item.title} className="relative overflow-hidden rounded-3xl bg-white shadow-md shadow-[#6b6aa8]/10 ring-4 ring-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={PROGRAM_IMAGES[i]} alt={item.alt} loading="lazy" className="aspect-square w-full object-cover" />
+                  <span className="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1 rounded-full bg-[#fbf3e6]/95 px-2 py-1.5 text-[13px] font-extrabold text-[#6e3b1e] shadow-sm backdrop-blur-sm">
+                    <Icon aria-hidden className="h-3.5 w-3.5 shrink-0" strokeWidth={2.4} />
+                    {item.title}
                   </span>
                 </li>
               );
             })}
           </ul>
 
-          {/* 일정 — 가로형 티켓 (왼쪽 날짜 | 오른쪽 집합·출발·참가비) */}
-          <div className="relative mt-3 flex overflow-hidden rounded-2xl bg-neutral-950 text-white shadow-lg shadow-black/15">
+          {/* 일정 — 크림색 가로형 티켓 (왼쪽 날짜 | 오른쪽 집합·출발·참가비) */}
+          <div className="relative mt-3 flex overflow-hidden rounded-3xl bg-[#fbf3e6] text-[#5a3119] shadow-md shadow-[#6e3b1e]/10 ring-1 ring-[#efdcc0]">
             <div className="flex w-[6.5rem] shrink-0 flex-col items-center justify-center py-4">
-              <p className="text-[11px] font-bold tracking-[0.2em] text-sky-300">{t.ticketYear}</p>
-              <p className="mt-0.5 text-4xl font-extrabold leading-none tracking-tight">{t.ticketDate}</p>
-              <p className="mt-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-bold text-white/90">{t.ticketDay}</p>
+              <p className="text-[11px] font-extrabold tracking-[0.2em] text-[#2f6b35]">{t.ticketYear}</p>
+              <p className="mt-0.5 text-4xl font-black leading-none tracking-tight text-[#2f6b35]">{t.ticketDate}</p>
+              <p className="mt-1.5 rounded-full bg-[#6e3b1e] px-2.5 py-0.5 text-xs font-bold text-[#fbf3e6]">{t.ticketDay}</p>
             </div>
 
             {/* 티켓 절취선 */}
             <div className="relative">
-              <span aria-hidden className="absolute -top-2.5 -left-2.5 h-5 w-5 rounded-full bg-background" />
-              <span aria-hidden className="block h-full border-l-2 border-dashed border-white/15" />
+              <span aria-hidden className="absolute -top-2.5 -left-2.5 h-5 w-5 rounded-full bg-[#ebe7f6]" />
+              <span aria-hidden className="block h-full border-l-2 border-dashed border-[#e2c9a6]" />
               <span aria-hidden className="absolute -bottom-2.5 -left-2.5 h-5 w-5 rounded-full bg-background" />
             </div>
 
@@ -196,9 +196,9 @@ export default async function WinterProgramApplyPage() {
                 const Icon = TICKET_ICONS[i];
                 return (
                   <div key={k} className="flex items-center gap-2">
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-sky-300" />
-                    <dt className="w-10 shrink-0 text-xs text-white/50">{k}</dt>
-                    <dd className="min-w-0 text-sm font-bold leading-tight">{v}</dd>
+                    <Icon className="h-3.5 w-3.5 shrink-0 text-[#2f6b35]" />
+                    <dt className="w-10 shrink-0 text-xs text-[#5a3119]/60">{k}</dt>
+                    <dd className="min-w-0 text-sm font-extrabold leading-tight">{v}</dd>
                   </div>
                 );
               })}
