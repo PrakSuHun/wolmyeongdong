@@ -18,7 +18,7 @@ export function WinterApplyBar({ label }: { label: string }) {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 bg-gradient-to-t from-background via-background/95 to-transparent px-5 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] transition-all duration-300 ${
+      className={`fixed inset-x-0 bottom-0 z-40 xl:hidden bg-gradient-to-t from-background via-background/95 to-transparent px-5 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] transition-all duration-300 ${
         formVisible ? "pointer-events-none translate-y-full opacity-0" : "opacity-100"
       }`}
     >

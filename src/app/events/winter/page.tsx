@@ -119,9 +119,12 @@ export default async function WinterProgramApplyPage() {
   const t = messages[await getLocale()];
 
   return (
-    <>
-      {/* 상단 훅킹 영상 — 모바일은 화면 꽉 차게, 데스크톱은 가운데 세로 카드 */}
-      <section className="bg-black pt-20 sm:bg-surface sm:pt-28 sm:pb-14">
+    // PC(lg↑)는 한눈에 보이도록 가로 배치: lg = 영상 | 안내+신청서, xl = 영상 | 안내 | 신청서.
+    // 모바일은 영상 → 안내 → 신청서 세로 흐름 그대로.
+    <div className="lg:bg-gradient-to-b lg:from-[#e4e5f7] lg:via-[#f1edf7] lg:to-background lg:pt-28 lg:pb-16">
+      <div className="lg:mx-auto lg:grid lg:max-w-6xl lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-x-10 lg:px-8 xl:grid-cols-[280px_minmax(0,1fr)_360px] xl:gap-x-8">
+      {/* 상단 훅킹 영상 — 모바일은 화면 꽉 차게, 태블릿은 가운데 세로 카드, PC는 왼쪽 고정 */}
+      <section className="bg-black pt-20 sm:bg-surface sm:pt-28 sm:pb-14 lg:sticky lg:top-28 lg:row-span-2 lg:bg-transparent lg:pt-0 lg:pb-0">
         <div className="mx-auto w-full sm:max-w-sm sm:overflow-hidden sm:rounded-3xl sm:shadow-xl sm:shadow-black/10">
           <video
             src={VIDEO}
@@ -133,18 +136,18 @@ export default async function WinterProgramApplyPage() {
             playsInline
             controls
             preload="metadata"
-            className="block aspect-[9/16] max-h-[calc(100svh-5rem)] w-full bg-black object-cover sm:max-h-none"
+            className="block aspect-[9/16] max-h-[calc(100svh-5rem)] w-full bg-black object-cover sm:max-h-none lg:max-h-[calc(100vh-9rem)]"
           />
         </div>
       </section>
 
       {/* 프로그램 안내 — 카톡 포스터와 같은 톤(파스텔 설경 + 초록·갈색 타이틀 + 크림 라벨), 모바일 한 화면 */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#e4e5f7] via-[#f1edf7] to-background pt-8 pb-4 sm:pt-14">
-        <Snowflake aria-hidden className="absolute left-4 top-6 h-7 w-7 text-white" strokeWidth={1.5} />
-        <Snowflake aria-hidden className="absolute right-6 top-20 h-5 w-5 text-white" strokeWidth={1.5} />
-        <Snowflake aria-hidden className="absolute right-14 top-4 h-3.5 w-3.5 text-white/80" strokeWidth={1.5} />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#e4e5f7] via-[#f1edf7] to-background pt-8 pb-4 sm:pt-14 lg:overflow-visible lg:bg-none lg:pt-0 lg:pb-0">
+        <Snowflake aria-hidden className="absolute lg:hidden left-4 top-6 h-7 w-7 text-white" strokeWidth={1.5} />
+        <Snowflake aria-hidden className="absolute lg:hidden right-6 top-20 h-5 w-5 text-white" strokeWidth={1.5} />
+        <Snowflake aria-hidden className="absolute lg:hidden right-14 top-4 h-3.5 w-3.5 text-white/80" strokeWidth={1.5} />
 
-        <div className="container-x relative max-w-md">
+        <div className="container-x relative max-w-md lg:max-w-none lg:px-0">
           <div className="text-center">
             <p className="text-xs font-extrabold tracking-[0.2em] text-[#2f6b35]">{t.eyebrow.toUpperCase()}</p>
             <h1 className="mt-1.5 text-[2.1rem] font-black leading-[1.15] tracking-tight sm:text-5xl">
@@ -160,7 +163,7 @@ export default async function WinterProgramApplyPage() {
           </div>
 
           {/* 프로그램 — 일러스트 2×2 + 크림 라벨 */}
-          <ul className="mt-6 grid grid-cols-2 gap-2.5">
+          <ul className="mt-6 grid grid-cols-2 gap-2.5 lg:grid-cols-4 xl:grid-cols-2">
             {t.program.map((item, i) => {
               const Icon = PROGRAM_ICONS[i];
               return (
@@ -208,16 +211,21 @@ export default async function WinterProgramApplyPage() {
       </section>
 
       {/* 신청 폼 */}
-      <section id="apply" className="scroll-mt-20 pt-12 pb-28 sm:pt-16 sm:pb-24">
-        <div className="container-x max-w-md">
-          <h2 className="text-3xl text-foreground">{t.formTitle}</h2>
+      <section
+        id="apply"
+        className="scroll-mt-20 pt-12 pb-28 sm:pt-16 sm:pb-24 lg:col-start-2 lg:scroll-mt-28 lg:pt-10 lg:pb-0 xl:col-start-3 xl:row-start-1 xl:pt-0"
+      >
+        <div className="container-x max-w-md lg:max-w-none lg:rounded-3xl lg:bg-background lg:p-6 lg:shadow-xl lg:shadow-[#6b6aa8]/10">
+          <h2 className="text-3xl text-foreground lg:text-2xl">{t.formTitle}</h2>
           <div className="mt-6">
             <WinterProgramApplyForm email={user?.email} />
           </div>
         </div>
       </section>
 
+      </div>
+
       <WinterApplyBar label={t.applyCta} />
-    </>
+    </div>
   );
 }
